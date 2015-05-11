@@ -20,6 +20,15 @@ There are a number of methods available to each `TradeOffer` object, although no
 
 Unless otherwise noted, all `callback` arguments are optional. If not provided an an error occurs, the error will be thrown. Pass `false` for the `callback` argument instead of omitting it to suppress these thrown errors.
 
+### loadPartnerInventory(appid, contextid, callback)
+- `appid` - The ID of the app for which you wish to load the inventory
+- `contextid` - The ID of the context within the app for which you wish to load the inventory
+- `callback` - A callback to be invoked when complete.
+    - `err` - An `Error` object on failure, `null` on success
+    - `inventory` - The user's inventory data
+
+Gets the contents of your trading partner's inventory for a particular app and context.
+
 ### send(message[, token, callback])
 - `message` - Required. A message to include with the offer. Anything longer than 128 characters will be truncated. Can be empty string.
 - `token` - Optional. If sending an offer to someone who's not your friend, you'll need to include their trade offer token (found as `token` parameter in their Trade URL) here.
