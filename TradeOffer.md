@@ -1,0 +1,56 @@
+`TradeOffer` is a class which represents an individual trade offer sent or received by your account. It cannot be instantiated directly, it must be created using `TradeOfferManager#createOffer`, `TradeOfferManager#getOffer`, or `TradeOfferManager#getOffers`.
+
+# Properties
+Each `TradeOffer` object has a number of read-only properties. To change an offer, you must use a method.
+
+- `id` - The trade offer's unique numeric ID, represented as a string
+- `message` - A message, possibly empty, included with the trade offer by its sender
+- `state` - A value from the [ETradeOfferState](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/blob/master/resources/ETradeOfferState.js) enum
+- `itemsToGive` - An array of items to be given from your account should this offer be accepted
+- `itemsToReceive` - An array of items to be given from the other account and received by yours should this offer be accepted
+- `isOurOffer` - `true` if this offer was sent by you, `false` if you received it
+- `created` - A `Date` object representing when the trade offer was sent
+- `updated` - A `Date` object representing when the trade offer was last updated (equal to `created` if never updated)
+- `expires` - A `Date` object representing when the trade offer will expire if not acted on
+- `tradeID` - A numeric trade ID, represented as a string, if the offer was accepted. `null` otherwise. This value won't be very useful to you.
+- `fromRealTimeTrade` - `true` if this trade offer was created automatically from a real-time trade that was committed, `false` if it was explicitly sent as a trade offer
+
+# Methods
+There are a number of methods available to each `TradeOffer` object, although not all are available for all states.
+
+Unless otherwise noted, all `callback` arguments are optional. If not provided an an error occurs, the error will be thrown. Pass `false` for the `callback` argument instead of omitting it to suppress these thrown errors.
+
+### send(message[, token, callback])
+- `message` - Required. A message to include with the offer. Anything longer than 128 characters will be truncated. Can be empty string.
+- `token` - Optional. If sending an offer to someone who's not your friend, you'll need to include their trade offer token (found as `token` parameter in their Trade URL) here.
+- `callback` - Optional. A callback to be invoked when complete.
+    - `err` - An `Error` object on failure, `null` on success
+    - `status` - `pending` if awaiting email confirmation, `sent` if offer was successfully sent to the other party
+
+Sends a newly-created offer. Only works if this is an offer created with `TradeOfferManager#createOffer` which hasn't been sent yet. When the callback fires, if successful, the offer's `id` parameter will be defined. All other parameters will be defined with the module's best guess for their values.
+
+### cancel([callback])
+- `callback` - Optional. A callback to be invoked when complete.
+    - `err` - An `Error` object on failure, `null` on success
+
+This this trade offer was sent by us, cancels it. If it was sent to us, declines it.
+
+### decline([callback])
+- `callback` - Optional. A callback to be invoked when complete.
+    - `err` - An `Error` object on failure, `null` on success
+
+Alias of `cancel`
+
+### accept([callback])
+- `callback` - Optional. A callback to be invoked when complete.
+    - `err` - An `Error` object on failure, `null` on success
+    - `status` - `pending` if awaiting email confirmation to be committed, `accepted` if successfully accepted
+
+Accepts an offer that was sent to us. Once the `callback` fires, you can call `getReceivedItems` to get details about the items you received, including their new `assetid`s.
+
+### getReceivedItems(callback)
+- `callback` - Required. A callback to be invoked when complete.
+    - `err` - An `Error` object on failure, `null` on success
+    - `items` - An array of items that you received.
+
+Can be called on an accepted offer to retrieve item data about the items you received, including names, descriptions, and new assetids. This currently doesn't respect your language option.
