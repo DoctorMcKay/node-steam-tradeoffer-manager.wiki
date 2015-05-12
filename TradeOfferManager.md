@@ -51,3 +51,13 @@ Gets a [TradeOffer](TradeOffer) object for a specific offer ID.
     - `received` - An array of [TradeOffer](TradeOffer) objects for offers received by you matching the filter.
 
 Retrieves a list of trade offers matching specific criteria.
+
+### loadInventory(appid, contextid, tradableOnly, callback)
+- `appid` - The Steam App ID of the game for which you want to load your inventory
+- `contextid` - The ID of the context within the app that you're loading the inventory for
+- `tradableOnly` - `true` to only include tradable items, `false` to include all
+- `callback` - Invoked when data is ready
+    - `err` - `null` on success, or an `Error` object on failure
+    - `inventory` - An array of items within this inventory. If no language was passed to the constructor, the only properties available will be `id`, `assetid` (alias of `id`), `classid`, `instanceid`, `amount`, `pos`, `appid`, `contextid`
+
+Retrieves the contents of your own inventory for a specific game and context.
