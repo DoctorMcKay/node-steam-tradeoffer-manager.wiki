@@ -1,0 +1,53 @@
+`TradeOfferManager` is the root object that `node-steam-tradeoffer-manager` exports. You'll need to instantiate it.
+
+# Example
+
+```js
+// Steam integration is optional, you can use something like node-steamcommunity to get cookies and bypass a client altogether.
+var Steam = require('steam');
+var client = new Steam.SteamClient();
+var TradeOfferManager = require('steam-tradeoffer-manager');
+var manager = new TradeOfferManager(steam, 'doctormckay.com', 'en');
+```
+
+# Constructor([steam, domain, language])
+- `steam` - Optional. A Steam.SteamClient() instance created by [node-steam](https://github.com/seishun/node-steam). If provided, `node-steam-tradeoffer-manager` will be able to get trade offer feedback more quickly. If you don't want to provide it, but you want to provide `domain` or `language`, use `null` for this argument.
+- `domain` - Optional. Your domain name, if you have one. Used to register a [Steam Web API key](https://steamcommunity.com/dev/apikey). Defaults to `localhost`. If you don't want to provide it, but you want to provide `language`, use `localhost` or `null`.
+- `language` - Optional. Specify a language code if you want item descriptions. Must be a 2-character language code like `en` or `es`.
+
+# Methods
+
+### setCookies(cookies[, callback])
+- `cookies` - An array of cookies in `name=value` form. This is the format used by both [node-steam](https://github.com/seishun/node-steam) and [node-steamcommunity](https://github.com/DoctorMcKay/node-steamcommunity), so either module can be used to get cookies.
+- `callback` - Optional. Will be called once the API key is retrieved and the module is ready for use. The first argument will be `null` on success or an `Error` object on failure. You'll get an `Access Denied` error if your account is limited.
+
+Sets `node-steam-tradeoffer-manager`'s internal cookie buffer and retrieves your API key, registering one if needed. Therefore, **usage of this module constitutes agreement to the [Steam Web API terms](https://steamcommunity.com/dev/apiterms).**
+
+### parentalUnlock(pin[, callback])
+- `pin` - Your 4-digit PIN code
+- `callback` - Optional. Called on completion with a single argument which is `null` on success or an `Error` object on failure. Error is `Incorrect PIN` if your PIN was wrong.
+
+If your account has Family View enabled, you'll need to call this right after each `setCookies` call to unlock the session for trading. You don't need to wait for the `setCookies` callback to call this.
+
+### createOffer(partner)
+- `partner` - Either a [SteamID](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/wiki#steamid) object or something which can parse into one (STEAM_0:0:23071901, [U:1:46143802], 76561198006409530).
+
+Creates a new empty [TradeOffer](TradeOffer) and returns it to you.
+
+### getOffer(id, callback)
+- `id` - The ID of the trade offer, as a string or number
+- `callback` - You'll receive the [TradeOffer](TradeOffer) object in this callback.
+    - `err` - `null` on success, or an `Error` object on failure
+    - `offer` - A [TradeOffer](TradeOffer) object for the requested offer
+
+Gets a [TradeOffer](TradeOffer) object for a specific offer ID.
+
+### getOffers(filter,[historicalCutoff,] callback)
+- `filter` - Required. A value from [EOfferFilter](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/blob/master/resources/EOfferFilter.js)
+- `historicalCutoff` - Optional. If `filter` is `ActiveOnly` and this is a `Date` object in the past, then offers which are either active or have a modification date after this date will be returned. Omit or pass `null` if `filter` is not `ActiveOnly` or if you only wish to get offers in `Active` state.
+- `callback` - Required.
+    - `err` - `null` on success, or an `Error` object on failure
+    - `sent` - An array of [TradeOffer](TradeOffer) objects for offers sent by you matching the filter.
+    - `received` - An array of [TradeOffer](TradeOffer) objects for offers received by you matching the filter.
+
+Retrieves a list of trade offers matching specific criteria.
