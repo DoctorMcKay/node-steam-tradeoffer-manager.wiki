@@ -18,8 +18,6 @@ Each `TradeOffer` object has a number of read-only properties. To change an offe
 # Methods
 There are a number of methods available to each `TradeOffer` object, although not all are available for all states.
 
-Unless otherwise noted, all `callback` arguments are optional. If not provided an an error occurs, the error will be thrown. Pass `false` for the `callback` argument instead of omitting it to suppress these thrown errors.
-
 ### loadPartnerInventory(appid, contextid, callback)
 - `appid` - The ID of the app for which you wish to load the inventory
 - `contextid` - The ID of the context within the app for which you wish to load the inventory
