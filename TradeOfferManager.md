@@ -10,10 +10,11 @@ var TradeOfferManager = require('steam-tradeoffer-manager');
 var manager = new TradeOfferManager(steam, 'doctormckay.com', 'en');
 ```
 
-# Constructor([steam, domain, language])
+# Constructor([steam, domain, language, pollInterval])
 - `steam` - Optional. A Steam.SteamClient() instance created by [node-steam](https://github.com/seishun/node-steam). If provided, `node-steam-tradeoffer-manager` will be able to get trade offer feedback more quickly. If you don't want to provide it, but you want to provide `domain` or `language`, use `null` for this argument.
 - `domain` - Optional. Your domain name, if you have one. Used to register a [Steam Web API key](https://steamcommunity.com/dev/apikey). Defaults to `localhost`. If you don't want to provide it, but you want to provide `language`, use `localhost` or `null`.
 - `language` - Optional. Specify a language code if you want item descriptions. Must be a 2-character language code like `en` or `es`.
+- `pollInterval` - Optional. The time, in milliseconds, between [polls](Polling). If `-1`, polling is disabled. Minimum `1000`, default `30000` (30 seconds).
 
 # Methods
 
@@ -61,3 +62,27 @@ Retrieves a list of trade offers matching specific criteria.
     - `inventory` - An array of items within this inventory. If no language was passed to the constructor, the only properties available will be `id`, `assetid` (alias of `id`), `classid`, `instanceid`, `amount`, `pos`, `appid`, `contextid`
 
 Retrieves the contents of your own inventory for a specific game and context.
+
+# Events
+
+### newOffer
+- `offer` - A [TradeOffer](TradeOffer) object for the newly-received offer
+
+Emitted when polling detects a new trade offer sent to us. Only emitted if [polling](Polling) is enabled.
+
+### sentOfferChanged
+- `offer` - A [TradeOffer](TradeOffer) object for the changed offer
+- `oldState` - The previous known [ETradeOfferState](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/blob/master/resources/ETradeOfferState.js) of the offer
+
+Emitted when an offer we sent changes state. This might mean that it was accepted/declined by the other party, that we cancelled it, or that we confirmed a pending offer via email. Only emitted if [polling](Polling) is enabled.
+
+### receivedOfferChanged
+- `offer` - A [TradeOffer](TradeOffer) object for the changed offer
+- `oldState` - The previous known [ETradeOfferState](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/blob/master/resources/ETradeOfferState.js) of the offer
+
+Emitted when an offer we received changes state. This might mean that it was cancelled by the other party, or that we accepted/declined it.
+
+### pollData
+- `pollData` - The new poll data
+
+Emitted when new poll data is available. See the [Polling](Polling) page for more information.
