@@ -27,6 +27,32 @@ There are a number of methods available to each `TradeOffer` object, although no
 
 Gets the contents of your trading partner's inventory for a particular app and context.
 
+### addMyItem(item)
+- `item` - An item object
+
+Adds a given item to a new trade offer. The item object should be in the same format as is returned by the Steam inventory. That is, it should have the following properties:
+- `assetid` - The item's asset ID within its context (the property can also be named `id`)
+- `appid` - The ID of the app to which the item belongs
+- `contextid` - The ID of the context within the app to which the item belongs
+- `amount` - Default 1, if the item is stackable, this is how much of the stack will be added
+
+As trade offers are created locally, this method does not involve any networking and returns immediately with no callback.
+
+### addMyItems(items)
+- `items` - An array of item objects
+
+Convenience method which simply calls `addMyItem` for each item in the array.
+
+### addTheirItem(item)
+- `item` - An item object
+
+Same as `addMyItem`, but for the partner's side of the trade
+
+### addTheirItems(items)
+- `items` - An array of item objects
+
+Convenience method which simply calls `addTheirItem` for each item in the array.
+
 ### send(message[, token, callback])
 - `message` - Required. A message to include with the offer. Anything longer than 128 characters will be truncated. Can be empty string.
 - `token` - Optional. If sending an offer to someone who's not your friend, you'll need to include their trade offer token (found as `token` parameter in their Trade URL) here.
