@@ -73,6 +73,13 @@ Retrieves a list of trade offers matching specific criteria.
 
 Retrieves the contents of your own inventory for a specific game and context.
 
+### getOfferToken(callback)
+- `callback` - Called when requested data is available.
+    - `err` - An `Error` object on failure, `null` on success
+    - `token` - Your account's trade offer token, as a string
+
+Retrieves the token part of your account's [trade URL](https://steamcommunity.com/my/tradeoffers/privacy).
+
 # Events
 
 ### newOffer
