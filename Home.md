@@ -1,6 +1,10 @@
 `node-steam-tradeoffer-manager` is a node.js/io.js module for managing [Trade Offers](https://steamcommunity.com/my/tradeoffers) within the [Steam](https://steamcommunity.com) platform.
 
-It's currently a work-in-progress.
+It's currently in beta.
+
+# Support
+
+To report an issue or bug, please use the [issue tracker](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/issues). For questions and help, please use the [SteamRE Steam Group](https://steamcommunity.com/groups/SteamRE/discussions/3/).
 
 # SteamID
 
