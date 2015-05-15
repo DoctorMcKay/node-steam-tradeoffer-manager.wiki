@@ -86,4 +86,4 @@ Accepts an offer that was sent to us. Once the `callback` fires, you can call [`
     - `err` - An `Error` object on failure, `null` on success
     - `items` - An array of items that you received.
 
-Can be called on an accepted offer to retrieve item data about the items you received, including names, descriptions, and new assetids. This currently doesn't respect your language option.
+Can be called on an accepted offer to retrieve item data about the items you received, including names, descriptions, and new assetids.
