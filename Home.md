@@ -15,3 +15,17 @@ var SteamID = TradeOfferManager.SteamID;
 var sid = new SteamID('[U:1:46143802]');
 // do something with it...
 ```
+
+# Static Methods
+
+Static methods are methods which are called directly as properties of the root `TradeOfferManager` object, without it being instantiated.
+
+### getStateName(state)
+- `state` - A value from [`ETradeOfferState`](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/blob/master/resources/ETradeOfferState.js)
+
+Gets the English name of a value from `ETradeOfferState`. Example:
+
+```js
+var TradeOfferManager = require('steam-tradeoffer-manager');
+console.log(TradeOfferManager.getStateName(3)); // "Accepted"
+```
