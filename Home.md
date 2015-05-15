@@ -6,6 +6,10 @@ It's currently in beta.
 
 To report an issue or bug, please use the [issue tracker](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/issues). For questions and help, please use the dedicated subforum in the [SteamRE Steam Group](https://steamcommunity.com/groups/SteamRE/discussions/3/).
 
+# Examples
+
+There are some examples available in the [examples](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/tree/master/examples) directory.
+
 # SteamID
 
 `node-steam-tradeoffer-manager` uses `SteamID` objects in a few places. These are objects provided by the [SteamID](https://github.com/DoctorMcKay/node-steamid) module. Due to potential version mismatches, use the `SteamID` module exported as a `SteamID` property from the main module.
