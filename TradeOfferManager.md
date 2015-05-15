@@ -20,7 +20,7 @@ var manager = new TradeOfferManager(steam, 'doctormckay.com', 'en');
 
 ### pollData
 
-Set this to the most recent object received in the [`pollData`](#polldata) event on startup to gracefully resume polling.
+Set this to the most recent object received in the [`pollData`](#polldata-1) event on startup to gracefully resume polling.
 
 ### apiKey
 
