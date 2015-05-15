@@ -4,7 +4,7 @@ It's currently in beta.
 
 # Support
 
-To report an issue or bug, please use the [issue tracker](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/issues). For questions and help, please use the [SteamRE Steam Group](https://steamcommunity.com/groups/SteamRE/discussions/3/).
+To report an issue or bug, please use the [issue tracker](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/issues). For questions and help, please use the dedicated subforum in the [SteamRE Steam Group](https://steamcommunity.com/groups/SteamRE/discussions/3/).
 
 # SteamID
 
