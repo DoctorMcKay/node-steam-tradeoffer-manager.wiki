@@ -81,6 +81,10 @@ Alias of `cancel`
 
 Accepts an offer that was sent to us. Once the `callback` fires, you can call [`getReceivedItems`](#getreceiveditemscallback) to get details about the items you received, including their new `assetid`s.
 
+If an error occurs and polling is enabled, `node-steam-tradeoffer-manager` will automatically keep trying to accept the offer every minute. Therefore, to know if an accepted offer goes through, you should:
+- Wait for the callback, and if `err` is `null`, then process the offer, otherwise
+- Wait for the `receivedOfferChanged` event and check the offer's `state` 
+
 ### getReceivedItems(callback)
 - `callback` - Required. A callback to be invoked when complete.
     - `err` - An `Error` object on failure, `null` on success
