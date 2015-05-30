@@ -80,6 +80,10 @@ Retrieves the contents of your own inventory for a specific game and context.
 
 Retrieves the token part of your account's [trade URL](https://steamcommunity.com/my/tradeoffers/privacy).
 
+### doPoll()
+
+Immediately performs a [poll](Polling). Can be used even if timed polling is disabled to poll on your own schedule. Don't worry about spamming this method, `node-steam-tradeoffer-manager` will automatically limit polls to at most one per second.
+
 # Events
 
 ### newOffer
