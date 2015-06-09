@@ -3,9 +3,7 @@
 # Example
 
 ```js
-// Steam integration is optional, you can use something like
-// node-steamcommunity (https://www.npmjs.com/package/steamcommunity)
-// to get cookies and bypass a client altogether.
+// Steam integration is optional and is only used for instant polling
 var Steam = require('steam');
 var client = new Steam.SteamClient();
 var TradeOfferManager = require('steam-tradeoffer-manager');
