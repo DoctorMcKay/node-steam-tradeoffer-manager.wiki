@@ -103,6 +103,13 @@ Emitted when an offer we sent changes state. This might mean that it was accepte
 
 Emitted when an offer we received changes state. This might mean that it was cancelled by the other party, or that we accepted/declined it. Only emitted if [polling](Polling) is enabled.
 
+### pollFailure
+- `err` - An `Error` object
+
+**v0.1.7 or later is required to use this event**
+
+Emitted when there's a problem polling the API. You can use this to alert users that Steam is currently down or acting up, if you wish.
+
 ### pollData
 - `pollData` - The new poll data
 
