@@ -3,11 +3,17 @@
 # Example
 
 ```js
-// Steam integration is optional, you can use something like [`node-steamcommunity`](https://www.npmjs.com/package/steamcommunity) to get cookies and bypass a client altogether.
+// Steam integration is optional, you can use something like
+// node-steamcommunity (https://www.npmjs.com/package/steamcommunity)
+// to get cookies and bypass a client altogether.
 var Steam = require('steam');
 var client = new Steam.SteamClient();
 var TradeOfferManager = require('steam-tradeoffer-manager');
-var manager = new TradeOfferManager({"steam": steam, "domain": "doctormckay.com", "language": "en"});
+var manager = new TradeOfferManager({
+    "steam": steam,
+    "domain": "doctormckay.com",
+    "language": "en"
+});
 ```
 
 # Constructor([options])
