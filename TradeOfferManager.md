@@ -119,7 +119,7 @@ Emitted when an offer we received changes state. This might mean that it was can
 ### pollFailure
 - `err` - An `Error` object
 
-**v1.0.0 or later is required to use this event**
+**v0.1.7 or later is required to use this event**
 
 Emitted when there's a problem polling the API. You can use this to alert users that Steam is currently down or acting up, if you wish.
 
