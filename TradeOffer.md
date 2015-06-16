@@ -4,6 +4,7 @@
 Each `TradeOffer` object has a number of read-only properties. To change an offer, you must use a method.
 
 - `id` - The trade offer's unique numeric ID, represented as a string
+- `partner` - The other party in this offer, as a `SteamID` object
 - `message` - A message, possibly empty, included with the trade offer by its sender
 - `state` - A value from the [`ETradeOfferState`](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/blob/master/resources/ETradeOfferState.js) enum
 - `itemsToGive` - An array of items to be given from your account should this offer be accepted
