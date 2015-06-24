@@ -14,6 +14,9 @@ var manager = new TradeOfferManager({
 });
 ```
 
+# EResult
+Some errors include an `eresult` property on their `Error` object. As of v1.1.0, you can compare this to `TradeOfferManager.EResult` (that's a static property available from the root export of the module, not from an instantiated manager). You can also call `TradeOfferManager.EResult.getName(result)` to get the English name for an EResult.
+
 # Constructor([options])
 - `options` - Optional. An object containing any or all of the following options:
     - `steam` - Optional. A Steam.SteamClient() instance created by [`node-steam`](https://www.npmjs.com/package/steam). If provided, `node-steam-tradeoffer-manager` will be able to get trade offer feedback more quickly. If you don't want to provide it, but you want to provide `domain` or `language`, use `null` for this argument.
