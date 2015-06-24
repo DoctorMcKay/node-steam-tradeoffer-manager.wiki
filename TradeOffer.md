@@ -61,13 +61,13 @@ Convenience method which simply calls `addTheirItem` for each item in the array.
     - `err` - An `Error` object on failure, `null` on success
     - `status` - `pending` if awaiting email confirmation, `sent` if offer was successfully sent to the other party
 
-Sends a newly-created offer. Only works if this is an offer created with [`TradeOfferManager#createOffer`](TradeOfferManager#createofferpartner) which hasn't been sent yet. When the callback fires, if successful, the offer's `id` parameter will be defined. All other parameters will be defined with the module's best guess for their values.
+Sends a newly-created offer. Only works if this is an offer created with [`TradeOfferManager#createOffer`](TradeOfferManager#createofferpartner) which hasn't been sent yet. When the callback fires, if successful, the offer's `id` parameter will be defined. All other parameters will be defined with the module's best guess for their values. As of v1.1.0, on failure, the `err` object may contain an `eresult` property.
 
 ### cancel([callback])
 - `callback` - Optional. A callback to be invoked when complete.
     - `err` - An `Error` object on failure, `null` on success
 
-This this trade offer was sent by us, cancels it. If it was sent to us, declines it.
+This this trade offer was sent by us, cancels it. If it was sent to us, declines it. As of v1.1.0, on failure, the `err` object may contain an `eresult` property.
 
 ### decline([callback])
 - `callback` - Optional. A callback to be invoked when complete.
@@ -80,7 +80,7 @@ Alias of `cancel`
     - `err` - An `Error` object on failure, `null` on success
     - `status` - `pending` if awaiting email confirmation to be committed, `accepted` if successfully accepted
 
-Accepts an offer that was sent to us. Once the `callback` fires, you can call [`getReceivedItems`](#getreceiveditemscallback) to get details about the items you received, including their new `assetid`s.
+Accepts an offer that was sent to us. Once the `callback` fires, you can call [`getReceivedItems`](#getreceiveditemscallback) to get details about the items you received, including their new `assetid`s. As of v1.1.0, on failure, the `err` object may contain an `eresult` property.
 
 If an error occurs and polling is enabled, `node-steam-tradeoffer-manager` will automatically keep trying to accept the offer every minute. Therefore, to know if an accepted offer goes through, you should:
 - Wait for the callback, and if `err` is `null`, then process the offer, otherwise
