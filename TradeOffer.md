@@ -84,7 +84,13 @@ Accepts an offer that was sent to us. Once the `callback` fires, you can call [`
 
 If an error occurs and polling is enabled, `node-steam-tradeoffer-manager` will automatically keep trying to accept the offer every minute. Therefore, to know if an accepted offer goes through, you should:
 - Wait for the callback, and if `err` is `null`, then process the offer, otherwise
-- Wait for the `receivedOfferChanged` event and check the offer's `state` 
+- Wait for the `receivedOfferChanged` event and check the offer's `state`
+
+### counter()
+
+**v1.2.0 or later is required to use this method.**
+
+Returns a new unsent `TradeOffer` object that contains the same items as this one. Sending the new trade offer will send a counter offer, and this offer will be marked as `Countered`.
 
 ### getReceivedItems(callback)
 - `callback` - Required. A callback to be invoked when complete.
