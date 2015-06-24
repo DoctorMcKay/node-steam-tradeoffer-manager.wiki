@@ -60,7 +60,7 @@ Creates a new empty [`TradeOffer`](TradeOffer) and returns it to you.
     - `err` - `null` on success, or an `Error` object on failure
     - `offer` - A [`TradeOffer`](TradeOffer) object for the requested offer
 
-Gets a [`TradeOffer`](TradeOffer) object for a specific offer ID.
+Gets a [`TradeOffer`](TradeOffer) object for a specific offer ID. As of v1.1.0, on failure, the `err` object may contain an `eresult` property.
 
 ### getOffers(filter,[historicalCutoff,] callback)
 - `filter` - Required. A value from [`EOfferFilter`](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/blob/master/resources/EOfferFilter.js)
@@ -70,7 +70,7 @@ Gets a [`TradeOffer`](TradeOffer) object for a specific offer ID.
     - `sent` - An array of [`TradeOffer`](TradeOffer) objects for offers sent by you matching the filter.
     - `received` - An array of [`TradeOffer`](TradeOffer) objects for offers received by you matching the filter.
 
-Retrieves a list of trade offers matching specific criteria.
+Retrieves a list of trade offers matching specific criteria. As of v1.1.0, on failure, the `err` object may contain an `eresult` property.
 
 ### loadInventory(appid, contextid, tradableOnly, callback)
 - `appid` - The Steam App ID of the game for which you want to load your inventory
