@@ -19,8 +19,8 @@ Some errors include an `eresult` property on their `Error` object. As of v1.1.0,
 
 # Constructor([options])
 - `options` - Optional. An object containing any or all of the following options:
-    - `steam` - Optional. A Steam.SteamClient() instance created by [`node-steam`](https://www.npmjs.com/package/steam). If provided, `node-steam-tradeoffer-manager` will be able to get trade offer feedback more quickly. If you don't want to provide it, but you want to provide `domain` or `language`, use `null` for this argument.
-    - `domain` - Optional. Your domain name, if you have one. Used to register a [Steam Web API key](https://steamcommunity.com/dev/apikey). Defaults to `localhost`. If you don't want to provide it, but you want to provide `language`, use `localhost` or `null`.
+    - `steam` - Optional. A Steam.SteamClient() instance created by [`node-steam`](https://www.npmjs.com/package/steam). If provided, `node-steam-tradeoffer-manager` will be able to get trade offer feedback more quickly.
+    - `domain` - Optional. Your domain name, if you have one. Used to register a [Steam Web API key](https://steamcommunity.com/dev/apikey). Defaults to `localhost`.
     - `language` - Optional. Specify a language code if you want item descriptions. Must be a 2-character language code like `en` or `es`.
     - `pollInterval` - Optional. The time, in milliseconds, between [polls](Polling). If `-1`, timed polling is disabled. Minimum `1000`, default `30000` (30 seconds).
     - `cancelTime` - Optional. The time, in milliseconds, that a sent offer can remain Active until it's automatically canceled by the manager. This feature is disabled if omitted. Note that this check is performed on [polling](Polling), so it will only work as expected if timed polling is enabled. Also note that because polling is on a timer, offers will be canceled between `cancelTime` and `cancelTime + pollInterval` milliseconds after being created, assuming Steam is up.
