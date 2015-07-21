@@ -52,7 +52,7 @@ A read-only property containing your account's API key once the callback of [`se
 
 ### setCookies(cookies[, callback])
 - `cookies` - An array of cookies in `name=value` form. This is the format used by both [`node-steam`](https://www.npmjs.com/package/steam) and [`node-steamcommunity`](https://www.npmjs.com/package/steamcommunity), so either module can be used to get cookies.
-- `callback` - Optional. Will be called once the API key is retrieved and the module is ready for use. The first argument will be `null` on success or an `Error` object on failure. You'll get an `Access Denied` error if your account is limited.
+- `callback` - Optional. Will be called once the API key is retrieved and the module is ready for use. The first argument will be `null` on success or an `Error` object on failure. You'll get an `Access Denied` error if your account is [limited](https://support.steampowered.com/kb_article.php?ref=3330-IAGK-7663).
 
 Sets `node-steam-tradeoffer-manager`'s internal cookie buffer and retrieves your API key, registering one if needed. Therefore, **usage of this module constitutes agreement to the [Steam Web API terms](https://steamcommunity.com/dev/apiterms).**
 
