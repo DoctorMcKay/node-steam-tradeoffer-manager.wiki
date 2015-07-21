@@ -19,11 +19,24 @@ Some errors include an `eresult` property on their `Error` object. As of v1.1.0,
 
 # Constructor([options])
 - `options` - Optional. An object containing any or all of the following options:
-    - `steam` - Optional. For node-steam 0.8.x, a Steam.SteamClient() instance created by [`node-steam`](https://www.npmjs.com/package/steam). For node-steam 1.x, a Steam.SteamUser() instance or a [`node-steam-user`](https://www.npmjs.com/package/steam-user) instance. If provided, `node-steam-tradeoffer-manager` will be able to get trade offer feedback more quickly. If using node-steam 0.8.x or node-steam-user, in addition to polling when we get a notification of outstanding trade offers, the bot will also poll when it receives a notification of new items.
+    - `steam` - Optional. See [Steam Integration](#steam-integration) below.
     - `domain` - Optional. Your domain name, if you have one. Used to register a [Steam Web API key](https://steamcommunity.com/dev/apikey). Defaults to `localhost`.
     - `language` - Optional. Specify a language code if you want item descriptions. Must be a 2-character language code like `en` or `es`.
     - `pollInterval` - Optional. The time, in milliseconds, between [polls](Polling). If `-1`, timed polling is disabled. Minimum `1000`, default `30000` (30 seconds).
     - `cancelTime` - Optional. The time, in milliseconds, that a sent offer can remain Active until it's automatically canceled by the manager. This feature is disabled if omitted. Note that this check is performed on [polling](Polling), so it will only work as expected if timed polling is enabled. Also note that because polling is on a timer, offers will be canceled between `cancelTime` and `cancelTime + pollInterval` milliseconds after being created, assuming Steam is up.
+
+### Steam Integration
+
+`node-steam-tradeoffer-manager` can integrate with a Steam client instance. To do this, pass a supported Steam client to the constructor as the `steam` property. There are a few options here.
+
+- For [`node-steam`](https://www.npmjs.com/package/steam) 0.8.x, a Steam.SteamClient() instance.
+- For [`node-steam`](https://www.npmjs.com/package/steam) 1.x,
+    - a Steam.SteamUser() instance, or
+    - a [`node-steam-user`](https://www.npmjs.com/package/steam-user) instance.
+
+If provided, `node-steam-tradeoffer-manager` will be able to get trade offer feedback more quickly. The manager will automatically do a trade offer poll when it receives a notification from Steam of active incomming trade offers.
+
+If using `node-steam` 0.8.x or `node-steam-user`, the manager will also poll when Steam sends a notification of new items (for `receivedOfferChanged` or `sentOfferChanged` to be emitted more quickly when an offer is accepted).
 
 # Properties
 
