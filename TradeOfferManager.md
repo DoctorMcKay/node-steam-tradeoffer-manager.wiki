@@ -19,7 +19,7 @@ Some errors include an `eresult` property on their `Error` object. As of v1.1.0,
 
 # Constructor([options])
 - `options` - Optional. An object containing any or all of the following options:
-    - `steam` - Optional. A Steam.SteamClient() instance created by [`node-steam`](https://www.npmjs.com/package/steam). If provided, `node-steam-tradeoffer-manager` will be able to get trade offer feedback more quickly.
+    - `steam` - Optional. For node-steam 0.8.x, a Steam.SteamClient() instance created by [`node-steam`](https://www.npmjs.com/package/steam). For node-steam 1.x, a Steam.SteamUser() instance or a [`node-steam-user`](https://www.npmjs.com/package/steam-user) instance. If provided, `node-steam-tradeoffer-manager` will be able to get trade offer feedback more quickly. If using node-steam 0.8.x or node-steam-user, in addition to polling when we get a notification of outstanding trade offers, the bot will also poll when it receives a notification of new items.
     - `domain` - Optional. Your domain name, if you have one. Used to register a [Steam Web API key](https://steamcommunity.com/dev/apikey). Defaults to `localhost`.
     - `language` - Optional. Specify a language code if you want item descriptions. Must be a 2-character language code like `en` or `es`.
     - `pollInterval` - Optional. The time, in milliseconds, between [polls](Polling). If `-1`, timed polling is disabled. Minimum `1000`, default `30000` (30 seconds).
