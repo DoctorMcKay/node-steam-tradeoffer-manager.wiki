@@ -4,11 +4,22 @@
 
 ```js
 // Steam integration is optional and is only used for instant polling
+// === FOR node-steam 0.8.x ===
 var Steam = require('steam');
-var client = new Steam.SteamClient();
+var client = new Steam.SteamClient(); // for node-steam 0.8.x
+
+// === FOR node-steam 1.0.x AND Steam.SteamUser ===
+var Steam = require('steam');
+var connection = new Steam.SteamClient();
+var client = new Steam.SteamUser(connection);
+
+// === FOR node-steam-user ===
+var SteamUser = require('steam-user');
+var client = new SteamUser();
+
 var TradeOfferManager = require('steam-tradeoffer-manager');
 var manager = new TradeOfferManager({
-    "steam": steam,
+    "steam": client,
     "domain": "doctormckay.com",
     "language": "en"
 });
