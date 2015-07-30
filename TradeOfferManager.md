@@ -4,10 +4,10 @@
 
 ```js
 // Steam integration is optional and is only used for instant polling
-// === FOR node-steam 0.8.x ===
+// === FOR node-steam 0.6.x ===
 var Steam = require('steam');
 var client = new Steam.SteamClient();
-// === END FOR node-steam 0.8.x ===
+// === END FOR node-steam 0.6.x ===
 
 // === FOR node-steam 1.0.x AND Steam.SteamUser ===
 var Steam = require('steam');
@@ -43,14 +43,14 @@ Some errors include an `eresult` property on their `Error` object. As of v1.1.0,
 
 `node-steam-tradeoffer-manager` can integrate with a Steam client instance. To do this, pass a supported Steam client to the constructor as the `steam` property. There are a few options here.
 
-- For [`node-steam`](https://www.npmjs.com/package/steam) 0.8.x, a Steam.SteamClient() instance.
+- For [`node-steam`](https://www.npmjs.com/package/steam) 0.6.x, a Steam.SteamClient() instance.
 - For [`node-steam`](https://www.npmjs.com/package/steam) 1.x,
     - a Steam.SteamUser() instance, or
     - a [`node-steam-user`](https://www.npmjs.com/package/steam-user) instance.
 
 If provided, `node-steam-tradeoffer-manager` will be able to get trade offer feedback more quickly. The manager will automatically do a trade offer poll when it receives a notification from Steam of active incomming trade offers.
 
-If using `node-steam` 0.8.x or `node-steam-user`, the manager will also poll when Steam sends a notification of new items (for `receivedOfferChanged` or `sentOfferChanged` to be emitted more quickly when an offer is accepted).
+If using `node-steam` 0.6.x or `node-steam-user`, the manager will also poll when Steam sends a notification of new items (for `receivedOfferChanged` or `sentOfferChanged` to be emitted more quickly when an offer is accepted).
 
 # Properties
 
