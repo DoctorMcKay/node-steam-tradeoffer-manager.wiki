@@ -81,6 +81,8 @@ Alias of `cancel`
     - `err` - An `Error` object on failure, `null` on success
     - `status` - `pending` if awaiting email confirmation to be committed, `accepted` if successfully accepted
 
+**v1.4.0 or later is required to use `autoRetry`.**
+
 Accepts an offer that was sent to us. Once the `callback` fires, you can call [`getReceivedItems`](#getreceiveditemscallback) to get details about the items you received, including their new `assetid`s. As of v1.1.0, on failure, the `err` object may contain an `eresult` property. As of v1.3.0, on failure, the `err` object may contain a `cause` property which will be one of `TradeBan` (if the partner is trade banned), `NewDevice` (if you've logged in from a new device and must wait), or `TargetCannotTrade` (if the partner cannot trade due to Steam Guard, password reset, etc.).
 
 If an error occurs, polling is enabled, and `autoRetry` isn't set to `false`, `node-steam-tradeoffer-manager` will automatically keep trying to accept the offer every minute, unless `cause` is defined on the `Error` object. Therefore, to know if an accepted offer goes through, you should:
