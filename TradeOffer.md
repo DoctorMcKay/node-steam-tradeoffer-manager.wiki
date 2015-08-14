@@ -3,6 +3,7 @@
 # Properties
 Each `TradeOffer` object has a number of read-only properties. To change an offer, you must use a method.
 
+- `manager` - The `TradeOfferManager` which owns this `TradeOffer`. If you want to get the SteamID of the bot account which sent/received this trade offer, use `offer.manager.steamID`.
 - `id` - The trade offer's unique numeric ID, represented as a string
 - `partner` - The other party in this offer, as a `SteamID` object
 - `message` - A message, possibly empty, included with the trade offer by its sender
