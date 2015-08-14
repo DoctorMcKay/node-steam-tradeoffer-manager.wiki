@@ -54,6 +54,18 @@ If using `node-steam` 0.6.x or `node-steam-user`, the manager will also poll whe
 
 # Properties
 
+### pollInterval
+
+The interval, in milliseconds, at which the manager will [poll](Polling) Steam for trade offer info. You can change this at any time, although the change will only take effect after the next poll. This value is initially set in the constructor.
+
+Set to `-1` to disable timed polling. Minimum is `1000` ms.
+
+### cancelTime
+
+The time, in milliseconds, after which the manager will automatically cancel outgoing offers if they're not acted on. You can change this at any time. This value is initially set in the constructor.
+
+Set to `null` to disable.
+
 ### pollData
 
 Set this to the most recent object received in the [`pollData`](#polldata-1) event on startup to gracefully resume polling.
@@ -61,6 +73,10 @@ Set this to the most recent object received in the [`pollData`](#polldata-1) eve
 ### apiKey
 
 A read-only property containing your account's API key once the callback of [`setCookies`](#setcookiescookies-callback) fires for the first time.
+
+### steamID
+
+A `SteamID` object containing the SteamID of the account we're logged in as. `null` until the first call to `setCookies`.
 
 # Methods
 
