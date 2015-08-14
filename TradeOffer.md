@@ -45,6 +45,18 @@ As trade offers are created locally, this method does not involve any networking
 
 Convenience method which simply calls `addMyItem` for each item in the array.
 
+### removeMyItem(item)
+- `item` - An item object
+
+Removes an item from your side of the trade offer. Returns `true` if the item was found and removed successfully, or `false` if the item wasn't found in the offer.
+
+As trade offers are created locally, this method does not involve any networking and returns immediately with no callback.
+
+### removeMyItems(items)
+- `items` - An array of item objects
+
+Convenience method which simply calls `removeMyItem` for each item in the array.
+
 ### addTheirItem(item)
 - `item` - An item object
 
@@ -54,6 +66,18 @@ Same as `addMyItem`, but for the partner's side of the trade
 - `items` - An array of item objects
 
 Convenience method which simply calls `addTheirItem` for each item in the array.
+
+### removeTheirItem(item)
+- `item` - An item object
+
+Removes an item from the other side of the trade offer. Returns `true` if the item was found and removed successfully, or `false` if the item wasn't found in the offer.
+
+As trade offers are created locally, this method does not involve any networking and returns immediately with no callback.
+
+### removeTheirItems(items)
+- `items` - An array of item objects
+
+Convenience method which simply calls `removeTheirItem` for each item in the array.
 
 ### send(message[, token, callback])
 - `message` - Required. A message to include with the offer. Anything longer than 128 characters will be truncated. Can be empty string.
