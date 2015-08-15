@@ -50,7 +50,7 @@ Some errors include an `eresult` property on their `Error` object. As of v1.1.0,
 
 If provided, `node-steam-tradeoffer-manager` will be able to get trade offer feedback more quickly. The manager will automatically do a trade offer poll when it receives a notification from Steam of active incomming trade offers.
 
-If using `node-steam` 0.6.x or `node-steam-user`, the manager will also poll when Steam sends a notification of new items (for `receivedOfferChanged` or `sentOfferChanged` to be emitted more quickly when an offer is accepted).
+If using `node-steam-user`, the manager will also poll when Steam sends a notification of new items (for `receivedOfferChanged` or `sentOfferChanged` to be emitted more quickly when an offer is accepted).
 
 # Properties
 
