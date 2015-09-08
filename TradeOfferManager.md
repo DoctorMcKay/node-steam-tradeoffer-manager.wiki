@@ -92,6 +92,12 @@ A `SteamID` object containing the SteamID of the account we're logged in as. `nu
 
 Sets `node-steam-tradeoffer-manager`'s internal cookie buffer and retrieves your API key, registering one if needed. Therefore, **usage of this module constitutes agreement to the [Steam Web API terms](https://steamcommunity.com/dev/apiterms).**
 
+### shutdown()
+
+**v1.7.0 or later is required to use this method.**
+
+Stops polling, removes the Steam client reference, and clears cookies. Suitable for use if you want to log out of your bot's account but not terminate the process.
+
 ### parentalUnlock(pin[, callback])
 - `pin` - Your 4-digit PIN code
 - `callback` - Optional. Called on completion with a single argument which is `null` on success or an `Error` object on failure. Error is `Incorrect PIN` if your PIN was wrong.
