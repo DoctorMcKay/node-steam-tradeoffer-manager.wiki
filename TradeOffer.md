@@ -124,6 +124,6 @@ Returns a new unsent `TradeOffer` object that contains the same items as this on
 ### getReceivedItems(callback)
 - `callback` - Required. A callback to be invoked when complete.
     - `err` - An `Error` object on failure, `null` on success
-    - `items` - An array of items that you received.
+    - `items` - An array of `EconItem` objects that you received.
 
 Can be called on an accepted offer to retrieve item data about the items you received, including names, descriptions, and new assetids.
