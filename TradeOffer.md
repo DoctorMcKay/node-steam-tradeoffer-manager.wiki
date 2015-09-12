@@ -25,7 +25,8 @@ There are a number of methods available to each `TradeOffer` object, although no
 - `contextid` - The ID of the context within the app for which you wish to load the inventory
 - `callback` - A callback to be invoked when complete.
     - `err` - An `Error` object on failure, `null` on success
-    - `inventory` - The user's inventory data
+    - `inventory` - An array of the user's inventory items, as `EconItem` objects
+    - `currencies` - An array of the user's currency items, as `EconItem` objects
 
 Gets the contents of your trading partner's inventory for a particular app and context.
 
