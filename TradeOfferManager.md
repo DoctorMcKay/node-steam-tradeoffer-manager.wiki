@@ -133,7 +133,8 @@ Retrieves a list of trade offers matching specific criteria. As of v1.1.0, on fa
 - `tradableOnly` - `true` to only include tradable items, `false` to include all
 - `callback` - Invoked when data is ready
     - `err` - `null` on success, or an `Error` object on failure
-    - `inventory` - An array of items within this inventory. If no language was passed to the constructor, the only properties available will be `id`, `assetid` (alias of `id`), `classid`, `instanceid`, `amount`, `pos`, `appid`, `contextid`
+    - `inventory` - An array of the user's inventory items, as `EconItem` objects
+    - `currencies` - An array of the user's currency items, as `EconItem` objects
 
 Retrieves the contents of your own inventory for a specific game and context.
 
