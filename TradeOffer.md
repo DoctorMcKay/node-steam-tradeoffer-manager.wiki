@@ -20,6 +20,33 @@ Each `TradeOffer` object has a number of read-only properties. To change an offe
 # Methods
 There are a number of methods available to each `TradeOffer` object, although not all are available for all states.
 
+### data(key[, value])
+- `key` - A `string` containing the data key you wish to get/set.
+- `value` - Any arbitrary data type that can be stringified using `JSON.stringify`. Using `undefined` will unset the value.
+
+**v1.9.0 or later is required to use this method.**
+
+Gets or sets any arbitrary data you wish to associate with a trade offer. This can be useful to give offers context. This data is stored in [poll data](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/wiki/Polling#poll-data), so you will need to save and restore that if you want your offer data to persist across app sessions.
+
+Omit `value` to get the data, specify it to set. For example:
+
+```js
+var offer = manager.createOffer('[U:1:46143802]');
+console.log(offer.data('foo')); // undefined
+offer.data('foo', 'bar');
+console.log(offer.data('foo')); // bar
+```
+
+This offer data is permanently tied to the trade offer, so it can be accessed and updated anywhere the offer's object is available (e.g. when creating an object, in an update event, or in `getOffer`). You can use this method before you send an offer, but any data you set will be discarded if the offer is not sent and assigned an offer ID.
+
+Some data keys are special, and are used to modify the properties or options of a specific trade offer. These are:
+
+- `cancelTime`
+    - Used to change the time after which the trade offer will be automatically canceled if not acted on by the other party.
+    - This can only be set for an offer which we created, and only if the offer is either unsent or Active.
+    - Set to `0` to disable automatic cancellation, `undefined` to use the TradeOfferManager's `cancelTime` (default if not set), or any other numeric value to automatically cancel the offer after that many milliseconds have passed after it was sent.
+    - Usage of this option is governed by the [same rules](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/wiki/TradeOfferManager#constructoroptions) as `cancelTime` in the TradeOfferManager's constructor (e.g. this is only effective if timed polling is enabled).
+
 ### loadPartnerInventory(appid, contextid, callback)
 - `appid` - The ID of the app for which you wish to load the inventory
 - `contextid` - The ID of the context within the app for which you wish to load the inventory
