@@ -41,11 +41,12 @@ This offer data is permanently tied to the trade offer, so it can be accessed an
 
 Some data keys are special, and are used to modify the properties or options of a specific trade offer. These are:
 
-- `cancelTime`
-    - Used to change the time after which the trade offer will be automatically canceled if not acted on by the other party.
-    - This can only be set for an offer which we created, and only if the offer is either unsent or Active.
-    - Set to `0` to disable automatic cancellation, `undefined` to use the TradeOfferManager's `cancelTime` (default if not set), or any other numeric value to automatically cancel the offer after that many milliseconds have passed after it was sent.
-    - Usage of this option is governed by the [same rules](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/wiki/TradeOfferManager#constructoroptions) as `cancelTime` in the TradeOfferManager's constructor (e.g. this is only effective if timed polling is enabled).
+#### cancelTime
+Used to change the time after which the trade offer will be automatically canceled if not acted on by the other party. This can only be set for an offer which we created, and only if the offer is either unsent or Active.
+
+Set to `0` to disable automatic cancellation, `undefined` to use the TradeOfferManager's `cancelTime` (default if not set), or any other numeric value to automatically cancel the offer after that many milliseconds have passed after it was sent.
+
+Usage of this option is governed by the [same rules](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/wiki/TradeOfferManager#constructoroptions) as `cancelTime` in the TradeOfferManager's constructor (e.g. this is only effective if timed polling is enabled).
 
 ### loadPartnerInventory(appid, contextid, callback)
 - `appid` - The ID of the app for which you wish to load the inventory
