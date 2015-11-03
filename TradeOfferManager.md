@@ -169,6 +169,15 @@ Emitted when an offer we sent changes state. This might mean that it was accepte
 
 Emitted when the manager automatically cancels an offer due to your `cancelTime` constructor option. `sentOfferChanged` will also be emitted on next poll.
 
+### unknownOfferSent
+- `offer` - A [`TradeOffer`](TradeOffer) object for the offer that was sent
+
+**v1.10.0 or later is required to use this event**
+
+Emitted when the manager finds a trade offer that was sent by us, but that wasn't sent via node-steam-tradeoffer-manager (i.e. it's not in the poll data, so this will emit for all sent offers on every startup if you don't restore poll data).
+
+You could use this to cancel offers that error when you call send() but actually go through later, because of how awful Steam is.
+
 ### receivedOfferChanged
 - `offer` - A [`TradeOffer`](TradeOffer) object for the changed offer
 - `oldState` - The previous known [`ETradeOfferState`](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/blob/master/resources/ETradeOfferState.js) of the offer
