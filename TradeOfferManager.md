@@ -191,6 +191,12 @@ Emitted when an offer we received changes state. This might mean that it was can
 
 Emitted when there's a problem polling the API. You can use this to alert users that Steam is currently down or acting up, if you wish.
 
+### pollSuccess
+
+**v1.8.5 or later is required to use this event**
+
+Emitted when a poll succeeds.
+
 ### pollData
 - `pollData` - The new poll data
 
