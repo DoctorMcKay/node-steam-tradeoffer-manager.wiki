@@ -145,6 +145,22 @@ Retrieves the contents of your own inventory for a specific game and context.
 
 Retrieves the token part of your account's [trade URL](https://steamcommunity.com/my/tradeoffers/privacy).
 
+### getEscrowDuration(steamID[, token], callback)
+- `steamID` - The SteamID of the person whose escrow duration you want to know, as a `SteamID` object or a string which can parse into one
+- `token` - Optional. Required only if you are not friends with the user.
+- `callback` - Called when requested data is available.
+    - `err` - An `Error` object on failure, `null` on success
+    - `theirEscrowDays` - If the other person will be losing items in a trade, then the trade will be held for up to this many days
+    - `yourEscrowDays` - If you will be losing items in a trade, then the trade will be held for up to this many days
+
+**v1.12.0 or later is required to use this method**
+
+Loads the trade offer UI page and pulls the number of days for which a trade would be held from the JavaScript. If `yourEscrowDays` is 0, then a trade will not be held if only you are losing items. If `theirEscrowDays` is 0, then a trade will not be held if only they are losing items. If both are 0, then anyone can lose items without the trade being held.
+
+If you cannot trade with the other party, then the error message from Steam will be presented as an `Error` object in the `err` argument. Examples include trade bans, new-device cooldowns, and invalid offer tokens.
+
+If you read carefully, you'd notice that this method can also be used to validate the authenticity of an offer token.
+
 ### doPoll()
 
 Immediately performs a [poll](Polling). Can be used even if timed polling is disabled to poll on your own schedule. Don't worry about spamming this method, `node-steam-tradeoffer-manager` will automatically limit polls to at most one per second.
