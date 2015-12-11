@@ -38,6 +38,7 @@ Some errors include an `eresult` property on their `Error` object. As of v1.1.0,
     - `language` - Optional. Specify a language code if you want item descriptions. Must be a 2-character language code like `en` or `es`.
     - `pollInterval` - Optional. The time, in milliseconds, between [polls](Polling). If `-1`, timed polling is disabled. Minimum `1000`, default `30000` (30 seconds).
     - `cancelTime` - Optional. The time, in milliseconds, that a sent offer can remain Active until it's automatically canceled by the manager. This feature is disabled if omitted. Note that this check is performed on [polling](Polling), so it will only work as expected if timed polling is enabled. Also note that because polling is on a timer, offers will be canceled between `cancelTime` and `cancelTime + pollInterval` milliseconds after being created, assuming Steam is up.
+    - `pendingCancelTime` - Optional. The time, in milliseconds, that a sent offer can remain CreatedNeedsConfirmation until it's automatically canceled by the manager. This feature is disabled if omitted. All documentation for `cancelTime` applies.
 
 ### Steam Integration
 
@@ -184,6 +185,13 @@ Emitted when an offer we sent changes state. This might mean that it was accepte
 **v1.0.0 or later is required to use this event**
 
 Emitted when the manager automatically cancels an offer due to your `cancelTime` constructor option. `sentOfferChanged` will also be emitted on next poll.
+
+### sentPendingOfferCanceled
+- `offer` - A [`TradeOffer`](TradeOffer) object for the canceled offer
+
+**v1.14.0 or later is required to use this event**
+
+Emitted when the manager automatically cancels an offer due to your `pendingCancelTime` constructor option. `sentOfferChanged` will also be emitted on next poll.
 
 ### unknownOfferSent
 - `offer` - A [`TradeOffer`](TradeOffer) object for the offer that was sent
