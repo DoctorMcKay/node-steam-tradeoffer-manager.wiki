@@ -155,11 +155,25 @@ If an error occurs, polling is enabled, and `autoRetry` isn't set to `false`, `n
 - Wait for the callback, and if `err` is `null`, then process the offer, otherwise
 - Wait for the `receivedOfferChanged` event and check the offer's `state`
 
+### duplicate()
+
+**v1.15.0 or later is required to use this method**
+
+Returns a new unsent `TradeOffer` object that contains the same items as this one. Same as `TradeOffer#counter`, except sending this offer won't mark the original as `Countered`.
+
 ### counter()
 
-**v1.2.0 or later is required to use this method.**
+**v1.2.0 or later is required to use this method**
 
 Returns a new unsent `TradeOffer` object that contains the same items as this one. Sending the new trade offer will send a counter offer, and this offer will be marked as `Countered`.
+
+### update(callback)
+- `callback` - Required. A callback to be invoked when complete.
+    - `err` - An `Error` object on failure, `null` on success
+
+**v1.15.0 or later is required to use this method**
+
+Fetch the latest data for this offer from the WebAPI. When the callback is fired, if an error didn't occur then all of this offer's properties will be updated with the newest values.
 
 ### getReceivedItems(callback)
 - `callback` - Required. A callback to be invoked when complete.
