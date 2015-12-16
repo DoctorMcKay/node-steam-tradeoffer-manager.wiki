@@ -18,6 +18,7 @@ Each `TradeOffer` object has a number of read-only properties. To change an offe
 - `fromRealTimeTrade` - `true` if this trade offer was created automatically from a real-time trade that was committed, `false` if it was explicitly sent as a trade offer
 - `confirmationMethod` - If this offer needs to be confirmed by you, this is a value from [`EConfirmationMethod`](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/blob/master/resources/EConfirmationMethod.js)
 - `escrowEnds` - If this offer is in state `InEscrow` (11), this is a `Date` object representing when the offer should exit escrow
+- `rawJson` - The stringified raw JSON from the WebAPI from which this `TradeOffer` object was constructed
 
 # Methods
 There are a number of methods available to each `TradeOffer` object, although not all are available for all states.
