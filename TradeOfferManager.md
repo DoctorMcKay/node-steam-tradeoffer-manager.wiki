@@ -39,6 +39,8 @@ Some errors include an `eresult` property on their `Error` object. As of v1.1.0,
     - `pollInterval` - Optional. The time, in milliseconds, between [polls](Polling). If `-1`, timed polling is disabled. Minimum `1000`, default `30000` (30 seconds).
     - `cancelTime` - Optional. The time, in milliseconds, that a sent offer can remain Active until it's automatically canceled by the manager. This feature is disabled if omitted. Note that this check is performed on [polling](Polling), so it will only work as expected if timed polling is enabled. Also note that because polling is on a timer, offers will be canceled between `cancelTime` and `cancelTime + pollInterval` milliseconds after being created, assuming Steam is up.
     - `pendingCancelTime` - Optional. The time, in milliseconds, that a sent offer can remain CreatedNeedsConfirmation until it's automatically canceled by the manager. This feature is disabled if omitted. All documentation for `cancelTime` applies.
+    - `cancelOfferCount` - Optional. Once we have this many outgoing Active offers, the oldest will be automatically canceled.
+    - `cancelOfferCountMinAge` - Optional. If you're using `cancelOfferCount`, then offers must be at least this many milliseconds old in order to qualify for automatic cancellation.
 
 ### Steam Integration
 
@@ -70,6 +72,30 @@ Set to `-1` to disable timed polling. Minimum is `1000` ms.
 The time, in milliseconds, after which the manager will automatically cancel outgoing offers if they're not acted on. You can change this at any time. This value is initially set in the constructor.
 
 Set to `null` to disable.
+
+### pendingCancelTime
+
+**v1.14.0 or later is required to use this property.**
+
+The time, in milliseconds, after which the manager will automatically cancel outgoing CreatedNeedsConfirmation offers if they're not acted on. You can change this at any time. This value is initially set in the constructor.
+
+Set to `null` to disable.
+
+### cancelOfferCount
+
+**v1.16.0 or later is required to use this property.**
+
+Once we have this many outgoing Active offers, the oldest will be automatically canceled. You can change this at any time. This value is initially set in the constructor.
+
+Set to `null` to disable.
+
+### cancelOfferCountMinAge
+
+**v1.16.0 or later is required to use this property.**
+
+If you're using `cancelOfferCount`, then offers must be at least this many milliseconds old in order to qualify for automatic cancellation. This value is initially set in the constructor.
+
+Set to `0` to disable.
 
 ### pollData
 
@@ -181,10 +207,13 @@ Emitted when an offer we sent changes state. This might mean that it was accepte
 
 ### sentOfferCanceled
 - `offer` - A [`TradeOffer`](TradeOffer) object for the canceled offer
+- `reason` - A string containing the reason why it was canceled
+    - `cancelTime` - The `cancelTime` timeout was reached
+    - `cancelOfferCount` - The `cancelOfferCount` limit was reached
 
-**v1.0.0 or later is required to use this event**
+**v1.0.0 or later is required to use this event. v1.16.0 or later is required to use the `reason` argument.**
 
-Emitted when the manager automatically cancels an offer due to your `cancelTime` constructor option. `sentOfferChanged` will also be emitted on next poll.
+Emitted when the manager automatically cancels an offer due to either your `cancelTime` constructor option or your `cancelOfferCount` constructor option. `sentOfferChanged` will also be emitted on next poll.
 
 ### sentPendingOfferCanceled
 - `offer` - A [`TradeOffer`](TradeOffer) object for the canceled offer
