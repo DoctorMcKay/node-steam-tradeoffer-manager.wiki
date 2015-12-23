@@ -177,12 +177,12 @@ Retrieves the token part of your account's [trade URL](https://steamcommunity.co
 - `token` - Optional. Required only if you are not friends with the user.
 - `callback` - Called when requested data is available.
     - `err` - An `Error` object on failure, `null` on success
-    - `theirEscrowDays` - If the other person will be losing items in a trade, then the trade will be held for up to this many days
-    - `yourEscrowDays` - If you will be losing items in a trade, then the trade will be held for up to this many days
+    - `daysTheirEscrow` - If the other person will be losing items in a trade, then the trade will be held for up to this many days
+    - `daysYourEscrow` - If you will be losing items in a trade, then the trade will be held for up to this many days
 
 **v1.12.0 or later is required to use this method**
 
-Loads the trade offer UI page and pulls the number of days for which a trade would be held from the JavaScript. If `yourEscrowDays` is 0, then a trade will not be held if only you are losing items. If `theirEscrowDays` is 0, then a trade will not be held if only they are losing items. If both are 0, then anyone can lose items without the trade being held.
+Loads the trade offer UI page and pulls the number of days for which a trade would be held from the JavaScript. If `daysYourEscrow` is 0, then a trade will not be held if only you are losing items. If `daysTheirEscrow` is 0, then a trade will not be held if only they are losing items. If both are 0, then anyone can lose items without the trade being held.
 
 If you cannot trade with the other party, then the error message from Steam will be presented as an `Error` object in the `err` argument. Examples include trade bans, new-device cooldowns, and invalid offer tokens.
 
