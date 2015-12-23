@@ -130,6 +130,8 @@ Sends a newly-created offer. Only works if this is an offer created with [`Trade
 
 Checks to see if accepting this trade would incur any escrow. You can only call this for offers that you have received which are Active.
 
+If you want to check the potential escrow duration before you send an offer, use [`TradeOfferManager#getEscrowDuration`](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/wiki/TradeOfferManager#getescrowdurationsteamid-token-callback) instead.
+
 ### cancel([callback])
 - `callback` - Optional. A callback to be invoked when complete.
     - `err` - An `Error` object on failure, `null` on success
