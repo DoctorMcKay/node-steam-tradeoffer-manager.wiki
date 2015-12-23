@@ -188,6 +188,8 @@ If you cannot trade with the other party, then the error message from Steam will
 
 If you read carefully, you'd notice that this method can also be used to validate the authenticity of an offer token.
 
+If you want to check the escrow duration for an incoming offer, use [`TradeOffer#getEscrowDuration`](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/wiki/TradeOffer#getescrowdurationcallback) instead.
+
 ### doPoll()
 
 Immediately performs a [poll](Polling). Can be used even if timed polling is disabled to poll on your own schedule. Don't worry about spamming this method, `node-steam-tradeoffer-manager` will automatically limit polls to at most one per second.
