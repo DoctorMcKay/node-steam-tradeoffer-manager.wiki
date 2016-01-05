@@ -70,12 +70,14 @@ Adds a given item to a new trade offer. The item object should be in the same fo
 - `contextid` - The ID of the context within the app to which the item belongs
 - `amount` - Default 1, if the item is stackable, this is how much of the stack will be added
 
+Returns `true` if the item wasn't already in the offer and so was added successfully, or `false` if it was already in the offer.
+
 As trade offers are created locally, this method does not involve any networking and returns immediately with no callback.
 
 ### addMyItems(items)
 - `items` - An array of item objects
 
-Convenience method which simply calls `addMyItem` for each item in the array.
+Convenience method which simply calls `addMyItem` for each item in the array. Returns the number of items that were successfully added.
 
 ### removeMyItem(item)
 - `item` - An item object
@@ -87,17 +89,17 @@ As trade offers are created locally, this method does not involve any networking
 ### removeMyItems(items)
 - `items` - An array of item objects
 
-Convenience method which simply calls `removeMyItem` for each item in the array.
+Convenience method which simply calls `removeMyItem` for each item in the array. Returns the number of items that were successfully removed.
 
 ### addTheirItem(item)
 - `item` - An item object
 
-Same as `addMyItem`, but for the partner's side of the trade
+Same as `addMyItem`, but for the partner's side of the trade.
 
 ### addTheirItems(items)
 - `items` - An array of item objects
 
-Convenience method which simply calls `addTheirItem` for each item in the array.
+Convenience method which simply calls `addTheirItem` for each item in the array. Returns the number of items that were successfully added.
 
 ### removeTheirItem(item)
 - `item` - An item object
@@ -109,7 +111,7 @@ As trade offers are created locally, this method does not involve any networking
 ### removeTheirItems(items)
 - `items` - An array of item objects
 
-Convenience method which simply calls `removeTheirItem` for each item in the array.
+Convenience method which simply calls `removeTheirItem` for each item in the array. Returns the number of items that were successfully removed.
 
 ### send(message[, token, callback])
 - `message` - Required. A message to include with the offer. Anything longer than 128 characters will be truncated. Can be empty string.
