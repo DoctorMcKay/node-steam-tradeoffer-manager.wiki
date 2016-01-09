@@ -165,6 +165,20 @@ Retrieves a list of trade offers matching specific criteria. As of v1.1.0, on fa
 
 Retrieves the contents of your own inventory for a specific game and context.
 
+### loadUserInventory(steamID, appid, contextid, tradableOnly, callback)
+- `steamID` - Either a `SteamID` object or a string which can parse into one
+- `appid` - The Steam App ID of the game for which you want to load the user's inventory
+- `contextid` - The ID of the context within the app that you're loading the inventory for
+- `tradableOnly` - `true` to only include tradable items, `false` to include all
+- `callback` - Invoked when data is ready
+    - `err` - `null` on success, or an `Error` object on failure
+    - `inventory` - An array of the user's inventory items, as `EconItem` objects
+    - `currencies` - An array of the user's currency items, as `EconItem` objects
+
+**v1.18.0 or later is required to use this method**
+
+Retrieves the contents of some other user's inventory for a specific game and context.
+
 ### getOfferToken(callback)
 - `callback` - Called when requested data is available.
     - `err` - An `Error` object on failure, `null` on success
