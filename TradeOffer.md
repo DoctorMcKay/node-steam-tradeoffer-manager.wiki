@@ -180,9 +180,12 @@ Returns a new unsent `TradeOffer` object that contains the same items as this on
 
 Fetch the latest data for this offer from the WebAPI. When the callback is fired, if an error didn't occur then all of this offer's properties will be updated with the newest values.
 
-### getReceivedItems(callback)
+### getReceivedItems([getActions, ]callback)
+- `getActions` - Optional. If `true`, then the descriptions of the received items will be loaded from the WebAPI in order to populate the items' `actions`. Default `false`.
 - `callback` - Required. A callback to be invoked when complete.
     - `err` - An `Error` object on failure, `null` on success
     - `items` - An array of `EconItem` objects that you received.
 
-Can be called on an accepted offer to retrieve item data about the items you received, including names, descriptions, and new assetids.
+**v1.19.0 or later is required to use `getActions`.**
+
+Can be called on an accepted offer to retrieve item data about the items you received, including names, descriptions, and new assetids. Will not include any `actions` (e.g. the CS:GO inspect link) unless `getActions` is true.
