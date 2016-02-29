@@ -41,6 +41,7 @@ Some errors include an `eresult` property on their `Error` object. As of v1.1.0,
     - `pendingCancelTime` - Optional. The time, in milliseconds, that a sent offer can remain CreatedNeedsConfirmation until it's automatically canceled by the manager. This feature is disabled if omitted. All documentation for `cancelTime` applies.
     - `cancelOfferCount` - Optional. Once we have this many outgoing Active offers, the oldest will be automatically canceled.
     - `cancelOfferCountMinAge` - Optional. If you're using `cancelOfferCount`, then offers must be at least this many milliseconds old in order to qualify for automatic cancellation.
+    - `globalAssetCache` - Optional. If this is `true` and you specified a `language`, then descriptions which are obtained from the WebAPI are stored in the `global` object instead of in a property of `TradeOfferManager`. As a result, all `TradeOfferManager` objects running within the application will share the same description cache (can reduce memory usage). Default `false`.
 
 ### Steam Integration
 
