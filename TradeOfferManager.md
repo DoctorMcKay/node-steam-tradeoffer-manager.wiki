@@ -34,7 +34,7 @@ Some errors include an `eresult` property on their `Error` object. As of v1.1.0,
 # Constructor([options])
 - `options` - Optional. An object containing any or all of the following options:
     - `steam` - Optional. See [Steam Integration](#steam-integration) below.
-    - `community` - Optional. A [`node-steamcommunity`](https://github.com/DoctorMcKay/node-steamcommunity) of v3.19.1 or later to use. If not provided, one will be created internally automatically.
+    - `community` - Optional. A [`node-steamcommunity`](https://github.com/DoctorMcKay/node-steamcommunity) instance of v3.19.1 or later to use. If not provided, one will be created internally automatically.
     - `domain` - Optional. Your domain name, if you have one. Used to register a [Steam Web API key](https://steamcommunity.com/dev/apikey). Defaults to `localhost`.
     - `language` - Optional. Specify a language code if you want item descriptions. Must be a 2-character language code like `en` or `es`.
     - `pollInterval` - Optional. The time, in milliseconds, between [polls](Polling). If `-1`, timed polling is disabled. Minimum `1000`, default `30000` (30 seconds).
