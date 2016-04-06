@@ -4,7 +4,7 @@ When you `require()` the module, the [`TradeOfferManager`](TradeOfferManager) cl
 
 # Support
 
-To report an issue or bug, please use the [issue tracker](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/issues). For questions and help, please use the dedicated subforum in the [SteamRE Steam Group](https://steamcommunity.com/groups/SteamRE/discussions/3/).
+To report an issue or bug, please use the [issue tracker](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/issues). For questions and help, please use the [dedicated forum](https://dev.doctormckay.com/forum/9-node-steam-tradeoffer-manager/).
 
 # Examples
 
@@ -12,7 +12,7 @@ There are some examples available in the [examples](https://github.com/DoctorMcK
 
 # SteamID
 
-`node-steam-tradeoffer-manager` uses `SteamID` objects in a few places. These are objects provided by the [SteamID](https://github.com/DoctorMcKay/node-steamid) module. Due to potential version mismatches, use the `SteamID` module exported as a `SteamID` property from the main module.
+`node-steam-tradeoffer-manager` uses `SteamID` objects in a few places. These are objects provided by the [SteamID](https://github.com/DoctorMcKay/node-steamid) module. You can either use the `SteamID` property of the main `TradeOfferManager` export, or you can `require('steamid')` yourself (if you do the latter, make sure you add `steamid` to your package.json).
 
 Example:
 
