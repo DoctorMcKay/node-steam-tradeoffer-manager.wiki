@@ -43,6 +43,7 @@ Some errors include an `eresult` property on their `Error` object. As of v1.1.0,
     - `cancelOfferCount` - Optional. Once we have this many outgoing Active offers, the oldest will be automatically canceled.
     - `cancelOfferCountMinAge` - Optional. If you're using `cancelOfferCount`, then offers must be at least this many milliseconds old in order to qualify for automatic cancellation.
     - `globalAssetCache` - Optional. If this is `true` and you specified a `language`, then descriptions which are obtained from the WebAPI are stored in the `global` object instead of in a property of `TradeOfferManager`. As a result, all `TradeOfferManager` objects running within the application will share the same description cache (can reduce memory usage). Default `false`.
+    - `pollData` - Optional. If passed, this will be assigned to [`pollData`](#polldata)
 
 ### Steam Integration
 
@@ -101,7 +102,7 @@ Set to `0` to disable.
 
 ### pollData
 
-Set this to the most recent object received in the [`pollData`](#polldata-1) event on startup to gracefully resume polling.
+Set this to the most recent object received in the [`pollData`](#polldata-1) event on startup or in the constructor to gracefully [resume polling](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/wiki/Polling#poll-data).
 
 ### apiKey
 
@@ -205,6 +206,18 @@ If you cannot trade with the other party, then the error message from Steam will
 If you read carefully, you'd notice that this method can also be used to validate the authenticity of an offer token.
 
 If you want to check the escrow duration for an incoming offer, use [`TradeOffer#getEscrowDuration`](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/wiki/TradeOffer#getescrowdurationcallback) instead.
+
+### getOffersContainingItems(items, [includeInactive, ]callback)
+- `items` - Either a single item object (with `appid`, `contextid`, and `assetid`/`id` properties) or an array of item objects
+- `includeInactive` - Optional. If `true`, then offers which aren't `Active` or `InEscrow` will be checked. Default `false`.
+- `callback` - Required. Called when the requested data is ready.
+    - `err` - An `Error` object on failure, or `null` on success
+    - `sent` - An array of `TradeOffer` objects for offers you sent which contain the item(s)
+    - `received` - An array of `TradeOffer` objects for offers you received which contain the item(s)
+
+**v1.22.0 or later is required to use this method**
+
+Finds offers which contain the given item(s). Any offer which contains at least one item you passed in will be returned. Might be useful to avoid sending duplicate offers, or to cancel previous ones.
 
 ### doPoll()
 
