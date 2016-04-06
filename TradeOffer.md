@@ -119,6 +119,13 @@ As trade offers are created locally, this method does not involve any networking
 
 Convenience method which simply calls `removeTheirItem` for each item in the array. Returns the number of items that were successfully removed.
 
+### containsItem(item)
+- `item` - An item object containing `appid`, `contextid`, and `assetid`/`id` properties
+
+**v1.22.0 or later is required to use this method**
+
+Returns `true` if the given `item` is in this offer, or `false` if not.
+
 ### send(message[, token, callback])
 - `message` - Required. A message to include with the offer. Anything longer than 128 characters will be truncated. Can be empty string.
 - `token` - Optional. If sending an offer to someone who's not your friend, you'll need to include their trade offer token (found as `token` parameter in their Trade URL) here.
