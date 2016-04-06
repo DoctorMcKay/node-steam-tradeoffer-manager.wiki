@@ -23,6 +23,12 @@ Each `TradeOffer` object has a number of read-only properties. To change an offe
 # Methods
 There are a number of methods available to each `TradeOffer` object, although not all are available for all states.
 
+### isGlitched()
+
+**v1.22.0 or later is required to use this method**
+
+Checks if the offer is "glitched". Returns `true` (glitched) or `false` (not glitched). An offer is considered "glitched" if it has been sent and either contains no items (`itemsToGive` and `itemsToReceive` are both empty) or any item has an empty or undefined `name`. Neither of these conditions can be met under normal, non-buggy Steam conditions.
+
 ### data(key[, value])
 - `key` - A `string` containing the data key you wish to get/set.
 - `value` - Any arbitrary data type that can be stringified using `JSON.stringify`. Using `undefined` will unset the value.
