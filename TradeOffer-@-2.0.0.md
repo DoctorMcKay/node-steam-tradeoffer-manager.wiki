@@ -140,6 +140,28 @@ Sets this unsent offer's message. Messages are limited by Steam to 128 character
 
 Sets this unsent offer's access token, which is needed to send trade offers to non-friends. This token will be used to send the offer, and then will be discarded.
 
+### getUserDetails(callback)
+- `callback` - Called when the requested data is available
+    - `err` - An `Error` object if there was an error, or `null` on success
+    - `me` - An object containing your user data
+        - `personaName` - Your current Steam display name
+        - `contexts` - An object containing your inventory contexts
+        - `escrowDays` - How many days the trade will be held if completed due to you (Steam uses the larger value between you and the other user)
+    - `them` - An object containing the other user's user data
+        - `personaName` - The other user's current Steam display name
+        - `contexts - An object containing the other user's inventory contexts
+        - `escrowDays` - How many days the trade will be held if completed due to the other user (Steam uses the larger value between you and the other user)
+        - `probation` - `true` if the other user is on trade probation, `false` if not
+
+**v2.0.0 or later is required to use this method**
+
+Gets data about both users in this trade. May be called for offers that meet one of these criteria:
+- Created by you, unsent, and you're friends with the other user
+- Created by you, unsent, and you supplied the other user's correct trade token (either in the constructor or with `setToken`)
+- Created by them, sent, and Active
+
+If there was an error and the offer was created by you and is unsent, then the error might describe a reason why you can't trade with the other user at all (e.g. they're trade banned, wrong trade token, they're on a trade cooldown, etc). The error might also be something else, like an HTTP error.
+
 ### send([callback])
 - `callback` - Optional. A callback to be invoked when complete.
     - `err` - An `Error` object on failure, `null` on success
