@@ -4,7 +4,7 @@
 
 Polling automatically occurs on a timer, the duration of which is set in the [constructor](TradeOfferManager#constructorsteam-domain-language-pollinterval) as the `pollInterval` parameter. If you pass `-1` here, timed polling will be disabled.
 
-If you pass a [`Steam.SteamClient`](https://github.com/seishun/node-steam) object to the constructor, then polling will be done automatically when we receive a notification from Steam of new trade offers or new items.
+If you pass a [`Steam.SteamClient`](https://github.com/seishun/node-steam) or [`SteamUser`](https://github.com/DoctorMcKay/node-steam-user) object to the constructor, then polling will be done automatically when we receive a notification from Steam of new trade offers or new items (the latter only being available with `node-steam-user`).
 
 # Poll Data
 
