@@ -119,9 +119,12 @@ A `SteamID` object containing the SteamID of the account we're logged in as. `nu
 
 # Methods
 
-### setCookies(cookies[, callback])
+### setCookies(cookies[, familyViewPin][, callback])
 - `cookies` - An array of cookies in `name=value` form. This is the format used by both [`node-steam`](https://www.npmjs.com/package/steam) and [`node-steamcommunity`](https://www.npmjs.com/package/steamcommunity), so either module can be used to get cookies.
+- `familyViewPin` - Optional. If your account has Family View enabled, you **need** to supply your PIN here. Once you've set cookies initially, you can use `parentalUnlock` if you need to re-authenticate for any reason.
 - `callback` - Optional. Will be called once the API key is retrieved and the module is ready for use. The first argument will be `null` on success or an `Error` object on failure. You'll get an `Access Denied` error if your account is [limited](https://support.steampowered.com/kb_article.php?ref=3330-IAGK-7663).
+
+**v2.1.0 or later is required to use `familyViewPin`.**
 
 Sets `node-steam-tradeoffer-manager`'s internal cookie buffer and retrieves your API key, registering one if needed. Therefore, **usage of this module constitutes agreement to the [Steam Web API terms](https://steamcommunity.com/dev/apiterms).**
 
@@ -136,6 +139,8 @@ Stops polling, removes the Steam client reference, and clears cookies. Suitable 
 - `callback` - Optional. Called on completion with a single argument which is `null` on success or an `Error` object on failure. Error is `Incorrect PIN` if your PIN was wrong.
 
 If your account has Family View enabled, you'll need to call this right after each `setCookies` call to unlock the session for trading. You don't need to wait for the `setCookies` callback to call this.
+
+**You need to supply your PIN directly to `setCookies` the first time you call it. On subsequent calls, you have a choice of providing it to either `setCookies` or calling `parentalUnlock`.**
 
 ### createOffer(partner[, token])
 - `partner` - A trade URL, a [SteamID](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/wiki#steamid) object, or a string which can parse into a `SteamID` (`STEAM_0:0:23071901`, `[U:1:46143802]`, `76561198006409530`).
