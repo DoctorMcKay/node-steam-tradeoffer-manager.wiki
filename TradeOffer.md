@@ -147,13 +147,19 @@ Sets this unsent offer's access token, which is needed to send trade offers to n
         - `personaName` - Your current Steam display name
         - `contexts` - An object containing your inventory contexts
         - `escrowDays` - How many days the trade will be held if completed due to you (Steam uses the larger value between you and the other user)
+        - `avatarIcon` - A URL to the icon-sized version of your avatar
+        - `avatarMedium` - A URL to the medium-sized version of your avatar
+        - `avatarFull` - A URL to the full-sized version of your avatar
     - `them` - An object containing the other user's user data
         - `personaName` - The other user's current Steam display name
         - `contexts - An object containing the other user's inventory contexts
         - `escrowDays` - How many days the trade will be held if completed due to the other user (Steam uses the larger value between you and the other user)
         - `probation` - `true` if the other user is on trade probation, `false` if not
+        - `avatarIcon` - A URL to the icon-sized version of their avatar
+        - `avatarMedium` - A URL to the medium-sized version of their avatar
+        - `avatarFull` - A URL to the full-sized version of their avatar
 
-**v2.0.0 or later is required to use this method**
+**v2.0.0 or later is required to use this method. v2.2.0 or later is required to use avatar URLs.**
 
 Gets data about both users in this trade. May be called for offers that meet one of these criteria:
 - Created by you, unsent, and you're friends with the other user
