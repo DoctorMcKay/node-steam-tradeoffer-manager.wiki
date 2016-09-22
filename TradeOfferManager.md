@@ -270,6 +270,20 @@ You could use this to cancel offers that error when you call send() but actually
 
 Emitted when an offer we received changes state. This might mean that it was cancelled by the other party, or that we accepted/declined it. Only emitted if [polling](Polling) is enabled.
 
+### realTimeTradeConfirmationRequired
+- `offer` - A [`TradeOffer`](TradeOffer) object for the offer that needs to be confirmed
+
+**v2.3.0 or later is required to use this event**
+
+Emitted when polling reveals that we have a new trade offer that was created from a real-time trade session that requires confirmation. See [real-time trades](Real-Time-Trades) for more information.
+
+### realTimeTradeCompleted
+- `offer` - A [`TradeOffer`](TradeOffer) object for the offer that has completed
+
+**v2.3.0 or later is required to use this event**
+
+Emitted when polling reveals that a trade offer that was created from a real-time trade is now Accepted, meaning that the trade has completed. See [real-time trades](Real-Time-Trades) for more information.
+
 ### pollFailure
 - `err` - An `Error` object
 
