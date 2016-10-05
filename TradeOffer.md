@@ -179,7 +179,7 @@ Sends a newly-created offer. Only works if this is an offer created with [`Trade
 - `callback` - Optional. A callback to be invoked when complete.
     - `err` - An `Error` object on failure, `null` on success
 
-This this trade offer was sent by us, cancels it. If it was sent to us, declines it. As of v1.1.0, on failure, the `err` object may contain an `eresult` property.
+If this trade offer was sent by us, cancels it. If it was sent to us, declines it. As of v1.1.0, on failure, the `err` object may contain an `eresult` property.
 
 ### decline([callback])
 - `callback` - Optional. A callback to be invoked when complete.
