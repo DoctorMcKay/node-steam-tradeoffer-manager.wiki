@@ -1,4 +1,4 @@
-Real-time trades were the original way to trade on Steam. Trade offers were introduced later, and for a while they were distinct. Now, real-time trading sessions are essentially fancy UIs to build a trade offer. When a real-time trade is confirmed, it is turned into a pair of trade offers.
+Real-time trades were the original way to trade on Steam. Trade offers were introduced later, and for a while they were distinct. Now, real-time trading sessions are essentially fancy UIs to build a trade offer. When a real-time trade is confirmed, it is turned into a trade offer.
 
 The behavior of these trade offers isn't immediately apparent. Like all trade offers, real-time-trade offers have a "sender" and a "recipient". Experimentation has revealed that the "sender" of a converted trade offer appears to be the user who sent the Steam trade request. The exact behavior in the case of in-game-initiated trade requests (e.g. TF2 in-game requests) is presently unknown.
 
