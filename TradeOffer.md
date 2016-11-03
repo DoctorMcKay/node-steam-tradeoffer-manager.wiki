@@ -187,12 +187,19 @@ If this trade offer was sent by us, cancels it. If it was sent to us, declines i
 
 Alias of `cancel`
 
-### accept([callback])
+### accept([skipStateUpdate][, callback])
+- `skipStateUpdate` - Optional. Defaults to `false`. See below for details.
 - `callback` - Optional. A callback to be invoked when complete.
     - `err` - An `Error` object on failure, `null` on success
-    - `status` - `pending` if awaiting email confirmation to be committed, `accepted` if successfully accepted
+    - `status` - `pending` if awaiting email confirmation to be committed, `accepted` if successfully accepted, `escrow` if it went into escrow
+
+**v2.4.0 or later is required to use `skipStateUpdate`**
 
 Accepts an offer that was sent to us. Once the `callback` fires, you can call [`getReceivedItems`](#getreceiveditemsgetactions-callback) to get details about the items you received, including their new `assetid`s. As of v1.1.0, on failure, the `err` object may contain an `eresult` property. As of v1.3.0, on failure, the `err` object may contain a `cause` property which will be one of `TradeBan` (if the partner is trade banned), `NewDevice` (if you've logged in from a new device and must wait), or `TargetCannotTrade` (if the partner cannot trade due to Steam Guard, password reset, etc.).
+
+With the default value of `false` for `skipStateUpdate`, TradeOfferManager will query the trade offer's new status from the WebAPI before calling your callback. This allows it to check whether the trade went into escrow or not, and the exact time when escrow will end for this offer.
+
+If this is not a concern for you, you may provide `true` for `skipStateUpdate`. This will bypass the extra request (which may error out in some cases when acceptance succeeded), but `status` will be `accepted` instead of `escrow` if the trade is placed on hold. The `state` property of the `TradeOffer` will also not be updated in this case.
 
 ### duplicate()
 
