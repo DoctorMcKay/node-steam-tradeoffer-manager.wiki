@@ -57,6 +57,18 @@ Set to `0` to disable automatic cancellation, `undefined` to use the TradeOfferM
 
 Usage of this option is governed by the [same rules](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/wiki/TradeOfferManager#constructoroptions) as `cancelTime` in the TradeOfferManager's constructor (e.g. this is only effective if timed polling is enabled).
 
+### getPartnerInventoryContents(appid, contextid, callback)
+- `appid` - The ID of the app for which you wish to load the inventory
+- `contextid` - The ID of the context within the app for which you wish to load the inventory
+- `callback` - A callback to be invoked when complete.
+    - `err` - An `Error` object on failure, `null` on success
+    - `inventory` - An array of the user's inventory items, as `EconItem` objects
+    - `currencies` - An array of the user's currency items, as `EconItem` objects
+
+**v2.5.0 or later is required to use this method**
+
+Gets the contents of your trading partner's inventory for a particular app and context. Same difference from `loadPartnerInventory` as there is between [`TradeOfferManager#getInventoryContents`](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/wiki/TradeOfferManager#getinventorycontentsappid-contextid-tradableonly-callback) and `TradeOfferManager#loadInventory`. See that documentation for more information.
+
 ### loadPartnerInventory(appid, contextid, callback)
 - `appid` - The ID of the app for which you wish to load the inventory
 - `contextid` - The ID of the context within the app for which you wish to load the inventory
@@ -64,6 +76,8 @@ Usage of this option is governed by the [same rules](https://github.com/DoctorMc
     - `err` - An `Error` object on failure, `null` on success
     - `inventory` - An array of the user's inventory items, as `EconItem` objects
     - `currencies` - An array of the user's currency items, as `EconItem` objects
+
+**THIS METHOD IS DEPRECATED AS OF v2.5.0; USE `getPartnerInventoryContents` INSTEAD**
 
 Gets the contents of your trading partner's inventory for a particular app and context.
 
