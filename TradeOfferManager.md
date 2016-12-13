@@ -177,6 +177,33 @@ Gets a [`TradeOffer`](TradeOffer) object for a specific offer ID. As of v1.1.0, 
 
 Retrieves a list of trade offers matching specific criteria. As of v1.1.0, on failure, the `err` object may contain an `eresult` property.
 
+### getInventoryContents(appid, contextid, tradableOnly, callback)
+- `appid` - The Steam App ID of the game for which you want to load your own inventory
+- `contextid` - The ID of the context within the app that you're loading the inventory for
+- `tradableOnly` - `true` to only include tradable items, `false` to include all
+- `callback` - Invoked when data is ready
+    - `err` - `null` on success, or an `Error` object on failure
+    - `inventory` - An array of the user's inventory items, as `EconItem` objects
+    - `currencies` - An array of the user's currency items, as `EconItem` objects
+
+**v2.5.0 or later is required to use this method**
+
+Gets the contents of your own inventory. This method uses the newer /inventory/SteamID endpoint, which is less rate-limited than the older, deprecated /profiles/SteamID/inventory/json endpoint. However, the output data is slightly different. The only known difference right now is that `app_data` is not available. You will need to use other means to obtain that data if you need it. Don't rely on the older endpoint and the deprecated `loadInventory` method as it will likely be removed in the future.
+
+### getUserInventoryContents(steamID, appid, contextid, tradableOnly, callback)
+- `steamID` - Either a `SteamID` object or a string which can parse into one
+- `appid` - The Steam App ID of the game for which you want to load the user's inventory
+- `contextid` - The ID of the context within the app that you're loading the inventory for
+- `tradableOnly` - `true` to only include tradable items, `false` to include all
+- `callback` - Invoked when data is ready
+    - `err` - `null` on success, or an `Error` object on failure
+    - `inventory` - An array of the user's inventory items, as `EconItem` objects
+    - `currencies` - An array of the user's currency items, as `EconItem` objects
+
+**v2.5.0 or later is required to use this method**
+
+Same as `getInventoryContents`, but can retrieve another user's inventory.
+
 ### loadInventory(appid, contextid, tradableOnly, callback)
 - `appid` - The Steam App ID of the game for which you want to load your inventory
 - `contextid` - The ID of the context within the app that you're loading the inventory for
@@ -185,6 +212,8 @@ Retrieves a list of trade offers matching specific criteria. As of v1.1.0, on fa
     - `err` - `null` on success, or an `Error` object on failure
     - `inventory` - An array of the user's inventory items, as `EconItem` objects
     - `currencies` - An array of the user's currency items, as `EconItem` objects
+
+**THIS METHOD IS DEPRECATED AS OF v2.5.0; USE `getInventoryContents` INSTEAD.**
 
 Retrieves the contents of your own inventory for a specific game and context.
 
@@ -198,7 +227,7 @@ Retrieves the contents of your own inventory for a specific game and context.
     - `inventory` - An array of the user's inventory items, as `EconItem` objects
     - `currencies` - An array of the user's currency items, as `EconItem` objects
 
-**v1.18.0 or later is required to use this method**
+**v1.18.0 or later is required to use this method. THIS METHOD IS DEPRECATED AS OF v2.5.0; USE `getUserInventoryContents` INSTEAD.**
 
 Retrieves the contents of some other user's inventory for a specific game and context.
 
