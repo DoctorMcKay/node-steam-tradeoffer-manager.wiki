@@ -9,7 +9,9 @@ Each `TradeOffer` object has a number of read-only properties. To change an offe
 - `message` - A message, possibly empty, included with the trade offer by its sender
 - `state` - A value from the [`ETradeOfferState`](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/blob/master/resources/ETradeOfferState.js) enum
 - `itemsToGive` - An array of items to be given from your account should this offer be accepted
+    - If this offer has not yet been sent or was just sent, object in this array will not contain `classid` or `instanceid` properties, as it would had you loaded a sent offer
 - `itemsToReceive` - An array of items to be given from the other account and received by yours should this offer be accepted
+    - If this offer has not yet been sent or was just sent, object in this array will not contain `classid` or `instanceid` properties, as it would had you loaded a sent offer
 - `isOurOffer` - `true` if this offer was sent by you, `false` if you received it
 - `created` - A `Date` object representing when the trade offer was sent
 - `updated` - A `Date` object representing when the trade offer was last updated (equal to `created` if never updated)
