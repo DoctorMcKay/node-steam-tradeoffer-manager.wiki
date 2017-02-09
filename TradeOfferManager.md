@@ -23,7 +23,7 @@ var client = new SteamUser();
 var TradeOfferManager = require('steam-tradeoffer-manager');
 var manager = new TradeOfferManager({
     "steam": client,
-    "domain": "doctormckay.com",
+    "domain": "example.com", // Fill this in with your own domain
     "language": "en"
 });
 ```
