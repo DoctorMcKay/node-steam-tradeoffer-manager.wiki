@@ -246,3 +246,30 @@ Fetch the latest data for this offer from the WebAPI. When the callback is fired
 **v1.19.0 or later is required to use `getActions`.**
 
 Can be called on an accepted offer to retrieve item data about the items you received, including names, descriptions, and new assetids. Will not include any `actions` (e.g. the CS:GO inspect link) unless `getActions` is true.
+
+### getExchangeDetails([getDetailsIfFailed, ]callback)
+- `getDetailsIfFailed` - If `false` and the trade's state is anything but `Complete`, `InEscrow`, or `EscrowRollback`, then the callback will report an error instead of returning the data to you. This is intended to prevent ignorant developers from blindly trusting the data they get without verifying that the trade has completed successfully. Defaults to `false`.
+- `callback` - Required. A callback to be invoked when complete.
+    - `err` - An `Error` object on failure, or `null` on success
+    - `status` - The status of this trade, which differs from the trade **offer** state. One of the values from the [`ETradeStatus`](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/blob/master/resources/ETradeStatus.js) enum, which is accessible via `TradeOfferManager.ETradeStatus`.
+    - `tradeInitTime` - A `Date` object representing when Steam began processing the item exchange. If this trade was held, then this is the time when Steam began removing items from both parties' inventories, i.e. the time when the trade went into escrow.
+    - `receivedItems` - An array of item objects for items you received in this trade (see below)
+    - `sentItems` - An array of item objects for items you lost in this trade (see below)
+
+**v2.6.0 or later is required to use this method**
+
+Gets detailed information for the items exchanged in this trade, including old and new asset IDs. This can be called for any trade offer that has a `tradeID` property defined that isn't `null`, including those that are in escrow or have failed.
+
+If you pass true to `getDetailsIfFailed`, it is vitally important that you check the `status` to be sure that the trade hasn't failed or been rolled back before processing the trade as having completed.
+
+Each object in `receivedItems` and `sentItems` has these properties:
+- `appid` - The AppID of the game to which the item belongs
+- `contextid` - The context ID within the app to which this item belonged **before the exchange happened**
+- `assetid` - The asset ID of the item **before the exchange happened**
+- `amount` - The amount of the stack which was exchanged (usually 1)
+- `classid` - The classid of the item **before the exchange happened**
+- `instanceid` - The instanceid of the item **before the exchange happened**
+- `new_assetid` - Only present if the trade completed successfully (e.g. is not in escrow, has not failed, and has not been rolled back). The item's new asset ID in its new owner's inventory, **after the exchange**
+- `new_contextid` - Only present if the trade completed successfully (e.g. is not in escrow, has not failed, and has not been rolled back). The item's new context ID in its new owner's inventory, **after the exchange** (usually the same as the one from before the exchange, but not always for all games)
+- `rollback_new_assetid` - Only present if the trade was rolled back (e.g. due to a failure, by Steam Support, or by a canceled trade hold). The item's new asset ID after it was returned to its original owner's inventory after the trade was rolled back.
+- `rollback_new_contextid` - Only present if the trade was rolled back (e.g. due to a failure, by Steam Support, or by a canceled trade hold). The item's new context ID after it was returned to its original owner's inventory after the trade was rolled back.
