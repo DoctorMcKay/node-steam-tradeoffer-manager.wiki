@@ -189,7 +189,12 @@ If there was an error and the offer was created by you and is unsent, then the e
     - `err` - An `Error` object on failure, `null` on success
     - `status` - `pending` if awaiting email/mobile confirmation, `sent` if offer was successfully sent to the other party
 
-Sends a newly-created offer. Only works if this is an offer created with [`TradeOfferManager#createOffer`](TradeOfferManager#createofferpartner) which hasn't been sent yet. When the callback fires, if successful, the offer's `id` parameter will be defined. All other parameters will be defined with the module's best guess for their values. As of v1.1.0, on failure, the `err` object may contain an `eresult` property. As of v1.3.0, on failure, the `err` object may contain a `cause` property which will be one of `TradeBan` (if the partner is trade banned), `NewDevice` (if you've logged in from a new device and must wait), or `TargetCannotTrade` (if the partner cannot trade due to Steam Guard, password reset, etc.).
+Sends a newly-created offer. Only works if this is an offer created with [`TradeOfferManager#createOffer`](TradeOfferManager#createofferpartner) which hasn't been sent yet. When the callback fires, if successful, the offer's `id` parameter will be defined. All other parameters will be defined with the module's best guess for their values. As of v1.1.0, on failure, the `err` object may contain an `eresult` property. As of v1.3.0, on failure, the `err` object may contain a `cause` property which will be one of the following:
+- `TradeBan` - The trade partner is trade banned
+- `NewDevice` - You've logged in from a new device and must wait to be able to trade
+- `TargetCannotTrade` - The trade partner cannot trade due to Steam Guard, password reset, etc.
+- `OfferLimitExceeded` - You have sent too many trade offers (5 per trade partner, 30 total)
+- `ItemServerUnavailable` - Steam couldn't contact the item server for a game you're trying to trade items in
 
 ### cancel([callback])
 - `callback` - Optional. A callback to be invoked when complete.
