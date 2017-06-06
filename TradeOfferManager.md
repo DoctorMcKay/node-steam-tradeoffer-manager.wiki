@@ -109,7 +109,7 @@ Set this to the most recent object received in the [`pollData`](#polldata-1) eve
 
 ### apiKey
 
-A read-only property containing your account's API key once the callback of [`setCookies`](#setcookiescookies-callback) fires for the first time.
+A read-only property containing your account's API key once the callback of [`setCookies`](#setcookiescookies-familyviewpin-callback) fires for the first time.
 
 ### steamID
 
