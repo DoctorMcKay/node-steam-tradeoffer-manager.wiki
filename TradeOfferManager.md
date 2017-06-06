@@ -120,7 +120,7 @@ A `SteamID` object containing the SteamID of the account we're logged in as. `nu
 # Methods
 
 ### setCookies(cookies[, familyViewPin][, callback])
-- `cookies` - An array of cookies in `name=value` form. This is the format used by both [`node-steam`](https://www.npmjs.com/package/steam) and [`node-steamcommunity`](https://www.npmjs.com/package/steamcommunity), so either module can be used to get cookies.
+- `cookies` - An array of cookies in `name=value` form. This is the format used by [`node-steam`](https://www.npmjs.com/package/steam), [`node-steam-user`](https://www.npmjs.com/package/steam-user), and [`node-steamcommunity`](https://www.npmjs.com/package/steamcommunity), so any of those modules can be used to get cookies.
 - `familyViewPin` - Optional. If your account has Family View enabled, you **need** to supply your PIN here. Once you've set cookies initially, you can use `parentalUnlock` if you need to re-authenticate for any reason.
 - `callback` - Optional. Will be called once the API key is retrieved and the module is ready for use. The first argument will be `null` on success or an `Error` object on failure. You'll get an `Access Denied` error if your account is [limited](https://support.steampowered.com/kb_article.php?ref=3330-IAGK-7663).
 
