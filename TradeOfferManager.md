@@ -128,6 +128,8 @@ A `SteamID` object containing the SteamID of the account we're logged in as. `nu
 
 Sets `node-steam-tradeoffer-manager`'s internal cookie buffer and retrieves your API key, registering one if needed. Therefore, **usage of this module constitutes agreement to the [Steam Web API terms](https://steamcommunity.com/dev/apiterms).**
 
+[Read more about how cookies work and interact with other modules.](https://dev.doctormckay.com/topic/365-cookies/#user-cookieusage)
+
 ### shutdown()
 
 **v1.7.0 or later is required to use this method.**
