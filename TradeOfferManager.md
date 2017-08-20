@@ -129,7 +129,7 @@ Assuming the `dataDirectory` constructor option wasn't null, you can access the 
 If you don't want to (or can't) save data to the disk, you can implement your own storage engine. To do this, simply add the following code:
 
 ```js
-user.storage.on('save', function(filename, contents, callback) {
+manager.storage.on('save', function(filename, contents, callback) {
 	// filename is the name of the file, as a string
 	// contents is a Buffer containing the file's contents
 	// callback is a function which you MUST call on completion or error, with a single error argument
@@ -140,7 +140,7 @@ user.storage.on('save', function(filename, contents, callback) {
 	});
 });
 
-user.storage.on('read', function(filename, callback) {
+manager.storage.on('read', function(filename, callback) {
 	// filename is the name of the file, as a string
 	// callback is a function which you MUST call on completion or error, with an error argument and a Buffer argument
 
