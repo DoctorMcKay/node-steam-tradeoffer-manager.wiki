@@ -47,6 +47,9 @@ Some errors include an `eresult` property on their `Error` object. As of v1.1.0,
     - `cancelOfferCountMinAge` - Optional. If you're using `cancelOfferCount`, then offers must be at least this many milliseconds old in order to qualify for automatic cancellation.
     - `globalAssetCache` - Optional. If this is `true` and you specified a `language`, then descriptions which are obtained from the WebAPI are stored in the `global` object instead of in a property of `TradeOfferManager`. As a result, all `TradeOfferManager` objects running within the application will share the same description cache (can reduce memory usage). Default `false`.
     - `pollData` - Optional. If passed, this will be assigned to [`pollData`](#polldata)
+    - `dataDirectory` - Optional. Controls where the asset cache and poll data (if `savePollData` is enabled) are saved. Defaults to a platform-specific directory [in the same form as node-steam-user](https://github.com/DoctorMcKay/node-steam-user#datadirectory). You can set this to `null` to disable all data persistence to disk.
+    - `gzipData` - Optional. Set this to `true` if you want data that's persisted to `dataDirectory` to first be gzipped (default off, and probably doesn't need to be on as the files are typically very small and gzip won't do much)
+    - `savePollData` - Optional. Set this to `true` if you want the module's poll data to be saved to disk automatically (requires `dataDirectory` to not be null) and retrieved on startup.
 
 ### Steam Integration
 
@@ -55,7 +58,7 @@ Some errors include an `eresult` property on their `Error` object. As of v1.1.0,
 - For [`node-steam`](https://www.npmjs.com/package/steam) 0.6.x, a Steam.SteamClient() instance.
 - For [`node-steam`](https://www.npmjs.com/package/steam) 1.x,
     - a Steam.SteamUser() instance, or
-    - a [`node-steam-user`](https://www.npmjs.com/package/steam-user) instance.
+    - a [`node-steam-user`](https://www.npmjs.com/package/steam-user) instance (offers the most flexibility).
 
 If provided, `node-steam-tradeoffer-manager` will be able to get trade offer feedback more quickly. The manager will automatically do a trade offer poll when it receives a notification from Steam of active incoming trade offers.
 
