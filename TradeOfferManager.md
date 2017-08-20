@@ -120,6 +120,44 @@ A read-only property containing your account's API key once the callback of [`se
 
 A `SteamID` object containing the SteamID of the account we're logged in as. `null` until the first call to `setCookies`.
 
+### storage
+
+**v2.9.0 or later is required to use this property.**
+
+Assuming the `dataDirectory` constructor option wasn't null, you can access the file storage engine this way.
+
+If you don't want to (or can't) save data to the disk, you can implement your own storage engine. To do this, simply add the following code:
+
+```js
+user.storage.on('save', function(filename, contents, callback) {
+	// filename is the name of the file, as a string
+	// contents is a Buffer containing the file's contents
+	// callback is a function which you MUST call on completion or error, with a single error argument
+
+	// For example:
+	someStorageSystem.saveFile(filename, contents, function(err) {
+		callback(err);
+	});
+});
+
+user.storage.on('read', function(filename, callback) {
+	// filename is the name of the file, as a string
+	// callback is a function which you MUST call on completion or error, with an error argument and a Buffer argument
+
+	// For example:
+	someStorageSystem.readFile(filename, function(err, file) {
+		if(err) {
+			callback(err);
+			return;
+		}
+
+		callback(null, file);
+	});
+});
+```
+
+In this manner, you can save data to a database, a cloud service, or anything else you choose.
+
 # Methods
 
 ### setCookies(cookies[, familyViewPin][, callback])
