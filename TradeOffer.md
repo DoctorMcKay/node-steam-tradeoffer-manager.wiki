@@ -259,8 +259,8 @@ Can be called on an accepted offer to retrieve item data about the items you rec
     - `err` - An `Error` object on failure, or `null` on success
     - `status` - The status of this trade, which differs from the trade **offer** state. One of the values from the [`ETradeStatus`](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/blob/master/resources/ETradeStatus.js) enum, which is accessible via `TradeOfferManager.ETradeStatus`.
     - `tradeInitTime` - A `Date` object representing when Steam began processing the item exchange. If this trade was held, then this is the time when Steam began removing items from both parties' inventories, i.e. the time when the trade went into escrow.
-    - `receivedItems` - An array of item objects for items you received in this trade (see below)
-    - `sentItems` - An array of item objects for items you lost in this trade (see below)
+    - `receivedItems` - An array of `EconItem` objects for items you received in this trade (see below)
+    - `sentItems` - An array of `EconItem` objects for items you lost in this trade (see below)
 
 **v2.6.0 or later is required to use this method**
 
@@ -268,7 +268,7 @@ Gets detailed information for the items exchanged in this trade, including old a
 
 If you pass true to `getDetailsIfFailed`, it is vitally important that you check the `status` to be sure that the trade hasn't failed or been rolled back before processing the trade as having completed.
 
-Each object in `receivedItems` and `sentItems` has these properties:
+Each object in `receivedItems` and `sentItems` has these properties in addition to standard `EconItem` properties:
 - `appid` - The AppID of the game to which the item belongs
 - `contextid` - The context ID within the app to which this item belonged **before the exchange happened**
 - `assetid` - The asset ID of the item **before the exchange happened**
