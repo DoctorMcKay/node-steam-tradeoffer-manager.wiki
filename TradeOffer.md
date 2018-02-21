@@ -1,5 +1,34 @@
 `TradeOffer` is a class which represents an individual trade offer sent or received by your account. It cannot be instantiated directly, it must be created using [`TradeOfferManager#createOffer`](TradeOfferManager#createofferpartner), [`TradeOfferManager#getOffer`](TradeOfferManager#getofferid-callback), or [`TradeOfferManager#getOffers`](TradeOfferManager#filterhistoricalcutoff-callback).
 
+# Table of Contents
+- [Properties](#properties)
+- [Methods](#methods)
+    - [isGlitched()](#isglitched)
+    - [data(key\[, value\])](#datakey-value)
+        - [cancelTime](#canceltime)
+    - [getPartnerInventoryContents(appid, contextid, callback)](#getpartnerinventorycontentsappid-contextid-callback)
+    - [addMyItem(item)](#addmyitemitem)
+    - [addMyItems(items)](#addmyitemsitems)
+    - [removeMyItem(item)](#removemyitemitem)
+    - [removeMyItems(items)](#removemyitemsitems)
+    - [addTheirItem(item)](#addtheiritemitem)
+    - [addTheirItems(items)](#addtheiritemsitems)
+    - [removeTheirItem(item)](#removetheiritemitem)
+    - [removeTheirItems(items)](#removetheiritemsitems)
+    - [containsItem(item)](#containsitemitem)
+    - [setMessage(message)](#setmessagemessage)
+    - [setToken(token)](#settokentoken)
+    - [getUserDetails(callback)](#getuserdetailscallback)
+    - [send(\[callback\])](#sendcallback)
+    - [cancel(\[callback\])](#cancelcallback)
+    - [decline(\[callback\])](#declinecallback)
+    - [accept(\[skipStateUpdate, \]\[callback\])](#acceptskipstateupdate-callback)
+    - [duplicate()](#duplicate)
+    - [counter()](#counter)
+    - [update(callback)](#updatecallback)
+    - [getReceivedItems(\[getActions, \]callback)](#getreceiveditemsgetactions-callback)
+    - [getExchangeDetails(\[getDetailsIfFailed, \]callback)](#getexchangedetailsgetdetailsiffailed-callback)
+
 # Properties
 Each `TradeOffer` object has a number of read-only properties. To change an offer, you must use a method.
 
