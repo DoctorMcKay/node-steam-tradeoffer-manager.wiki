@@ -35,23 +35,62 @@ Every trade offer has a `state` which is a value from [`ETradeOfferState`](https
 Some errors include an `eresult` property on their `Error` object. As of v1.1.0, you can compare this to `TradeOfferManager.EResult` (that's a static property available from the root export of the module, not from an instantiated manager). As of v2.0.0, you can also use `TradeOfferManager.EResult[result]` to get the English name for an EResult.
 
 # Constructor([options])
-- `options` - Optional. An object containing any or all of the following options:
-    - `steam` - Optional. See [Steam Integration](#steam-integration) below.
-    - `community` - Optional. A [`node-steamcommunity`](https://github.com/DoctorMcKay/node-steamcommunity) instance of v3.19.1 or later to use. If not provided, one will be created internally automatically.
-    - `domain` - Optional. Your domain name, if you have one. Used to register a [Steam Web API key](https://steamcommunity.com/dev/apikey). Defaults to `localhost`.
-    - `language` - Optional. Specify a language code if you want item descriptions. Must be a 2-character language code like `en` or `es`.
-    - `pollInterval` - Optional. The time, in milliseconds, between [polls](Polling). If `-1`, timed polling is disabled. Minimum `1000`, default `30000` (30 seconds).
-    - `cancelTime` - Optional. The time, in milliseconds, that a sent offer can remain Active until it's automatically canceled by the manager. This feature is disabled if omitted. Note that this check is performed on [polling](Polling), so it will only work as expected if timed polling is enabled. Also note that because polling is on a timer, offers will be canceled between `cancelTime` and `cancelTime + pollInterval` milliseconds after being created, assuming Steam is up.
-    - `pendingCancelTime` - Optional. The time, in milliseconds, that a sent offer can remain CreatedNeedsConfirmation until it's automatically canceled by the manager. This feature is disabled if omitted. All documentation for `cancelTime` applies.
-    - `cancelOfferCount` - Optional. Once we have this many outgoing Active offers, the oldest will be automatically canceled.
-    - `cancelOfferCountMinAge` - Optional. If you're using `cancelOfferCount`, then offers must be at least this many milliseconds old in order to qualify for automatic cancellation.
-    - `globalAssetCache` - Optional. If this is `true` and you specified a `language`, then descriptions which are obtained from the WebAPI are stored in the `global` object instead of in a property of `TradeOfferManager`. As a result, all `TradeOfferManager` objects running within the application will share the same description cache (can reduce memory usage). Default `false`.
-    - `pollData` - Optional. If passed, this will be assigned to [`pollData`](#polldata)
-    - `dataDirectory` - Optional. Controls where the asset cache and poll data (if `savePollData` is enabled) are saved. Defaults to a platform-specific directory [in the same form as node-steam-user](https://github.com/DoctorMcKay/node-steam-user#datadirectory). You can set this to `null` to disable all data persistence to disk.
-    - `gzipData` - Optional. Set this to `true` if you want data that's persisted to `dataDirectory` to first be gzipped (default off, and probably doesn't need to be on as the files are typically very small and gzip won't do much)
-    - `savePollData` - Optional. Set this to `true` if you want the module's poll data to be saved to disk automatically (requires `dataDirectory` to not be null) and retrieved on startup.
+- `options` - Optional. An object containing any or all of the following options
 
-### Steam Integration
+## Options
+
+### steam
+Optional. See [Steam Integration](#steam-integration) below.
+
+### community
+Optional. A [`node-steamcommunity`](https://github.com/DoctorMcKay/node-steamcommunity) instance of v3.19.1 or later to use. If not provided, one will be created internally automatically.
+
+### domain
+Optional. Your domain name, if you have one. Used to register a [Steam Web API key](https://steamcommunity.com/dev/apikey). Defaults to `localhost`.
+
+### language
+Optional. Specify a language code if you want item descriptions. Must be a 2-character language code like `en` or `es`.
+
+### pollInterval
+Optional. The time, in milliseconds, between [polls](Polling). If `-1`, timed polling is disabled.
+
+Minimum `1000`, default `30000` (30 seconds).
+
+### cancelTime
+Optional. The time, in milliseconds, that a sent offer can remain Active until it's automatically canceled by the manager. This feature is disabled if omitted.
+
+Note that this check is performed on [polling](Polling), so it will only work as expected if timed polling is enabled. Also note that because polling is on a timer, offers will be canceled between `cancelTime` and `cancelTime + pollInterval` milliseconds after being created, assuming Steam is up.
+
+### pendingCancelTime
+Optional. The time, in milliseconds, that a sent offer can remain CreatedNeedsConfirmation until it's automatically canceled by the manager. This feature is disabled if omitted. All documentation for `cancelTime` applies.
+
+
+### cancelOfferCount
+Optional. Once we have this many outgoing Active offers, the oldest will be automatically canceled.
+
+### cancelOfferCountMinAge
+Optional. If you're using `cancelOfferCount`, then offers must be at least this many milliseconds old in order to qualify for automatic cancellation.
+
+### globalAssetCache
+Optional. If this is `true` and you specified a `language`, then descriptions which are obtained from the WebAPI are stored in the `global` object instead of in a property of `TradeOfferManager`. As a result, all `TradeOfferManager` objects running within the application will share the same description cache (can reduce memory usage).
+
+Default `false`.
+
+### pollData
+Optional. If passed, this will be assigned to [`pollData`](#polldata)
+
+### dataDirectory
+Optional. Controls where the asset cache and poll data (if `savePollData` is enabled) are saved.
+
+Defaults to a platform-specific directory [in the same form as node-steam-user](https://github.com/DoctorMcKay/node-steam-user#datadirectory). You can set this to `null` to disable all data persistence to disk.
+
+### gzipData
+Optional. Set this to `true` if you want data that's persisted to `dataDirectory` to first be gzipped (default off, and probably doesn't need to be on as the files are typically very small and gzip won't do much)
+
+### savePollData
+Optional. Set this to `true` if you want the module's poll data to be saved to disk automatically (requires `dataDirectory` to not be null) and retrieved on startup.
+
+## Steam Integration
 
 `node-steam-tradeoffer-manager` can integrate with a Steam client instance. To do this, pass a supported Steam client to the constructor as the `steam` property. There are a few options here.
 
