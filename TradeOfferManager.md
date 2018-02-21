@@ -1,5 +1,41 @@
 `TradeOfferManager` is the root object that `node-steam-tradeoffer-manager` exports. You'll need to instantiate it.
 
+# Table of Contents
+- [Example](#example)
+- [ETradeOfferState](#etradeofferstate)
+- [EResult](#eresult)
+- [Constructor([options\]\)](#constructoroptions)
+    - [Options](#options)
+        - [steam](#steam)
+        - [community](#community)
+        - [domain](#domain)
+        - [language](#language)
+        - [pollInterval](#pollinterval)
+        - [cancelTime](#canceltime)
+        - [pendingCancelTime](#pendingcanceltime)
+        - [cancelOfferCount](#canceloffercount)
+        - [cancelOfferCountMinAge](#canceloffercountminage)
+        - [globalAssetCache](#globalassetcache)
+        - [pollData](#polldata)
+        - [dataDirectory](#datadirectory)
+        - [gzipData](#gzipdata)
+        - [savePollData](#savepolldata)
+    - [Steam Integration](#steam-integration)
+- [Properties](#properties)
+    - [pollInterval](#pollinterval-1)
+    - [cancelTime](#canceltime-1)
+    - [pendingCancelTime](#pendingcanceltime-1)
+    - [cancelOfferCount](#canceloffercount-1)
+    - [cancelOfferCountMinAge](#canceloffercountminage-1)
+    - [pollData](#polldata-1)
+    - [apiKey](#apikey)
+    - [steamID](#steamid)
+    - [storage](#storage)
+- [Methods](#methods)
+    - [setCookies(cookies[, familyViewPin\][, callback\]\)](#setcookiescookies-familyviewpin-callback)
+    - [shutdown()](#shutdown)
+    - [parentalUnlock(pin[, callback\])](#parentalunlockpin-callback)
+
 # Example
 
 ```js
