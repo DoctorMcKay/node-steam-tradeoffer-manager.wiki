@@ -4,7 +4,7 @@
 - [Example](#example)
 - [ETradeOfferState](#etradeofferstate)
 - [EResult](#eresult)
-- [Constructor([options\]\)](#constructoroptions)
+- [Constructor\(\[options\]\)](#constructoroptions)
     - [Options](#options)
         - [steam](#steam)
         - [community](#community)
