@@ -37,7 +37,7 @@
     - [parentalUnlock(pin\[, callback\])](#parentalunlockpin-callback)
     - [createOffer(partner\[, token\])](#createofferpartner-token)
     - [getOffer(id, callback)](#getofferid-callback)
-    - [getOffers(filter\[, historicalCutoff\], callback)](#getoffersfilter-historicalcutoff-callback)
+    - [getOffers(filter\[, historicalCutoff\], callback)](#getoffersfilterhistoricalcutoff-callback)
     - [getInventoryContents(appid, contextid, tradableOnly, callback)](#getinventorycontentsappid-contextid-tradableonly-callback)
     - [getUserInventoryContents(steamID, appid, contextid, tradableOnly, callback)](#getuserinventorycontentssteamid-appid-contextid-tradableonly-callback)
     - [getOfferToken(callback)](#getoffertokencallback)
