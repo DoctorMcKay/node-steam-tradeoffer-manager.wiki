@@ -16,6 +16,8 @@
         - [cancelOfferCount](#canceloffercount)
         - [cancelOfferCountMinAge](#canceloffercountminage)
         - [globalAssetCache](#globalassetcache)
+        - [assetCacheMaxItems](#assetcachemaxitems)
+        - [assetCacheGcInterval](#assetcachegcinterval)
         - [pollData](#polldata)
         - [dataDirectory](#datadirectory)
         - [gzipData](#gzipdata)
@@ -131,6 +133,18 @@ Optional. If you're using `cancelOfferCount`, then offers must be at least this 
 Optional. If this is `true` and you specified a `language`, then descriptions which are obtained from the WebAPI are stored in the `global` object instead of in a property of `TradeOfferManager`. As a result, all `TradeOfferManager` objects running within the application will share the same description cache (can reduce memory usage).
 
 Default `false`.
+
+### assetCacheMaxItems
+Optional. The maximum number of asset descriptions that will be stored in memory. If you specify a `dataDirectory`, then excess asset descriptions will be persisted to the local disk (or to whatever [custom storage engine](#storage) you wish to use). If not, then once asset descriptions are purged from memory they will need to be re-retrieved from Steam the next time they are needed, which could significantly increase your Steam API requests.
+
+Has no effect if you don't specify a language. Lowering this number will negatively affect performance but will reduce memory usage.
+
+Default 500.
+
+### assetCacheGcInterval
+Optional. The time in milliseconds between when the asset cache will attempt to purge items from the asset cache, which is an O(n log n) operation.
+
+Default 120000 (2 minutes).
 
 ### pollData
 Optional. If passed, this will be assigned to [`pollData`](#polldata)
