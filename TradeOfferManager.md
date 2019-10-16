@@ -109,6 +109,8 @@ Optional. Your domain name, if you have one. Used to register a [Steam Web API k
 ### language
 Optional. Specify a language code if you want item descriptions. Must be a 2-character language code like `en` or `es`.
 
+**Note:** For Chinese, use `tzh` for Traditional Chinese, and `szh` for Simplified Chinese.
+
 ### pollInterval
 Optional. The time, in milliseconds, between [polls](Polling). If `-1`, timed polling is disabled.
 
