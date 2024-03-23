@@ -278,7 +278,7 @@ In this manner, you can save data to a database, a cloud service, or anything el
 
 **v2.1.0 or later is required to use `familyViewPin`.**
 
-Sets `node-steam-tradeoffer-manager`'s internal cookie buffer and retrieves your API key, registering one if needed. Therefore, **usage of this module constitutes agreement to the [Steam Web API terms](https://steamcommunity.com/dev/apiterms).**
+Sets `node-steam-tradeoffer-manager`'s internal cookie buffer and retrieves your API key. You will need to have already registered an API key on your account either manually at https://steamcommunity.com/dev/apikey, or using node-steamcommunity's [createWebApiKey](https://github.com/DoctorMcKay/node-steamcommunity/wiki/SteamCommunity#createwebapikeyoptions-callback) method.
 
 [Read more about how cookies work and interact with other modules.](https://dev.doctormckay.com/topic/365-cookies/#user-cookieusage)
 
