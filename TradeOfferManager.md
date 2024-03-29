@@ -9,6 +9,7 @@
         - [steam](#steam)
         - [community](#community)
         - [domain](#domain)
+        - [useAccessToken](#useaccesstoken)
         - [language](#language)
         - [pollInterval](#pollinterval)
         - [minimumPollInterval](#minimumpollinterval)
