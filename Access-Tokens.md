@@ -1,7 +1,7 @@
 [v2.11.0](https://github.com/DoctorMcKay/node-steam-tradeoffer-manager/releases/tag/v2.11.0) added the ability to use an
 access token rather than an API key to access the Steam WebAPI.
 
-**This is not officially supported and may break at any time.**
+⚠️ **This is not officially supported and may break at any time.**
 
 ## Background
 
