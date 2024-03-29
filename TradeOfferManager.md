@@ -11,6 +11,8 @@
         - [domain](#domain)
         - [language](#language)
         - [pollInterval](#pollinterval)
+        - [minimumPollInterval](#minimumpollinterval)
+        - [pollFullUpdateInterval](#pollfullupdateinterval)
         - [cancelTime](#canceltime)
         - [pendingCancelTime](#pendingcanceltime)
         - [cancelOfferCount](#canceloffercount)
@@ -25,6 +27,8 @@
     - [Steam Integration](#steam-integration)
 - [Properties](#properties)
     - [pollInterval](#pollinterval-1)
+    - [minimumPollInterval](#minimumpollinterval-1)
+    - [pollFullUpdateInterval](#pollfullupdateinterval-1)
     - [cancelTime](#canceltime-1)
     - [pendingCancelTime](#pendingcanceltime-1)
     - [cancelOfferCount](#canceloffercount-1)
@@ -57,6 +61,7 @@
     - [pollSuccess](#pollsuccess)
     - [pollData](#polldata-2)
     - [offerList](#offerlist)
+    - [sessionExpired](#sessionexpired)
 
 # Example
 
@@ -106,6 +111,9 @@ Optional. A [`node-steamcommunity`](https://github.com/DoctorMcKay/node-steamcom
 ### domain
 Optional. Your domain name, if you have one. Used to register a [Steam Web API key](https://steamcommunity.com/dev/apikey). Defaults to `localhost`.
 
+### useAccessToken
+Optional. Pass `true` here to use an [access token](Access-Tokens) rather than an API key to access the WebAPI.
+
 ### language
 Optional. Specify a language code if you want item descriptions. Must be a 2-character language code like `en` or `es`.
 
@@ -115,6 +123,19 @@ Optional. Specify a language code if you want item descriptions. Must be a 2-cha
 Optional. The time, in milliseconds, between [polls](Polling). If `-1`, timed polling is disabled.
 
 Minimum `1000`, default `30000` (30 seconds).
+
+### minimumPollInterval
+Optional. The minimum time, in milliseconds, between [polls](Polling). If a poll is triggered (e.g. by [Steam integration](#steam-integration))
+but a poll has already been fired off less than this time ago, the triggered poll will be suppressed.
+
+Minimum `1000`, default `1000` (1 second).
+
+### pollFullUpdateInterval
+Optional. When a poll is triggered, TradeOfferManager ordinarily requests only trade offers that have been updated since
+the last poll. However, TradeOfferManager occasionally runs "full updates" where it requests all recent trade offers for
+the account, to ensure that nothing is missed. This option controls the interval (in milliseconds) at which full updates are run.
+
+Minimum `1000`, default `120000` (120 seconds / 2 minutes).
 
 ### cancelTime
 Optional. The time, in milliseconds, that a sent offer can remain Active until it's automatically canceled by the manager. This feature is disabled if omitted.
@@ -181,9 +202,32 @@ If using `node-steam-user`, the manager will also poll when Steam sends a notifi
 
 **v1.6.0 or later is required to use this property.**
 
-The interval, in milliseconds, at which the manager will [poll](Polling) Steam for trade offer info. You can change this at any time, although the change will only take effect after the next poll. This value is initially set in the constructor.
+The interval, in milliseconds, at which the manager will [poll](Polling) Steam for trade offer info. You can change this
+at any time, although the change will only take effect after the next poll. This value is initially set in the constructor.
 
 Set to `-1` to disable timed polling. Minimum is `1000` ms.
+
+### minimumPollInterval
+
+**v2.11.0 or later is required to use this property.**
+
+The minimum time, in milliseconds between [polls](Polling). If a poll is triggered (e.g. by [Steam integration](#steam-integration))
+but a poll has already been fired off less than this time ago, the triggered poll will be suppressed. You can change this
+at any time. This value is initially set in the constructor.
+
+Minimum is `1000` ms.
+
+### pollFullUpdateInterval
+
+**v2.11.0 or later is required to use this property.**
+
+When a poll is triggered, TradeOfferManager ordinarily requests only trade offers that have been updated since
+the last poll. However, TradeOfferManager occasionally runs "full updates" where it requests all recent trade offers for
+the account, to ensure that nothing is missed. This property controls the interval (in milliseconds) at which full updates
+are run. You can change this at any time, although the change will only take effect after the next poll. This value is
+initially set in the constructor.
+
+Minimum is `1000` ms.
 
 ### cancelTime
 
@@ -493,3 +537,11 @@ Emitted when new poll data is available. See the [Polling](Polling) page for mor
 **v2.0.0 or later is required to use this event**
 
 Emitted whenever a `getOffers` call succeeds, regardless of the source of the call. Note that if `filter` is `EOfferFilter.ActiveOnly` then there may have been a historical cutoff provided so there may also be some historical offers present in the output.
+
+### sessionExpired
+- `err` - An `Error` object
+
+**v2.11.0 or later is required to use this event**
+
+Emitted whenever TradeOfferManager detects that your web cookies have expired and need to be refreshed. When this happens,
+you should obtain new cookies from whichever module you initially got them from.
