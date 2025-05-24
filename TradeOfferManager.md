@@ -115,6 +115,8 @@ Optional. Your domain name, if you have one. Used to register a [Steam Web API k
 ### useAccessToken
 Optional. Pass `true` here to use an [access token](Access-Tokens) rather than an API key to access the WebAPI.
 
+As of v2.12.0, this option is `true` by default.
+
 ### language
 Optional. Specify a language code if you want item descriptions. Must be a 2-character language code like `en` or `es`.
 
