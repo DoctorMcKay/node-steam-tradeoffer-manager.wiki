@@ -106,11 +106,10 @@ Gets the contents of your trading partner's inventory for a particular app and c
 - `callback` - A callback to be invoked when complete.
     - `err` - An `Error` object on failure, `null` on success
     - `inventory` - An array of the user's inventory items, as `EconItem` objects
-    - `currencies` - An array of the user's currency items, as `EconItem` objects
 
-**THIS METHOD IS DEPRECATED AS OF v2.5.0; USE `getPartnerInventoryContents` INSTEAD**
+**THIS METHOD IS DEPRECATED AS OF v2.5.0; USE `getPartnerInventoryContents` INSTEAD WHERE POSSIBLE**
 
-Gets the contents of your trading partner's inventory for a particular app and context.
+Gets the contents of your trading partner's inventory for a particular app and context. This method will include CS2 items that aren't normally visible in the inventory.
 
 ### addMyItem(item)
 - `item` - An item object
